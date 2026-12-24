@@ -1,0 +1,220 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/* The theme is resolved by lib/theme.ts, which always sets data-theme to light or dark. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+/* Focus rings are for the keyboard. Browsers also draw them after a click, once a key is pressed or
+   the window comes back. Text fields always show theirs. */
+@custom-variant focus-visible (&:focus-visible:where(:not([data-whatinput="mouse"] *, [data-whatinput="touch"] *), input, textarea, [contenteditable="true"]));
+@layer base { :is([data-whatinput="mouse"], [data-whatinput="touch"]) :focus-visible:not(input, textarea, [contenteditable="true"]) { outline: none; } }
+
+/* Surfaces and text: shadcn's neutral palette. Colour comes from the app icon: blue, mineral green, bronze. */
+:root {
+  color-scheme: light;
+  --logo-outer: #34557f; --logo-middle: #62a8a4; --logo-core: #c4764f;
+  --radius: 0.5rem;
+  --background: #ffffff;
+  --foreground: #0a0a0a;
+  --card: #ffffff;
+  --card-foreground: #0a0a0a;
+  --popover: #ffffff;
+  --popover-foreground: #0a0a0a;
+  --primary: #466a94;
+  --primary-foreground: #ffffff;
+  --secondary: #f5f5f5;
+  --secondary-foreground: #0a0a0a;
+  --muted: #f5f5f5;
+  --muted-foreground: #737373;
+  --accent: #f5f5f5;
+  --accent-foreground: #0a0a0a;
+  --destructive: #e7000b;
+  --success: #35705f;
+  --warning: #95572f;
+  --info: #466a94;
+  --border: #e5e5e5;
+  --input: #e5e5e5;
+  --ring: #466a94;
+  --sidebar: #fafafa;
+  --sidebar-foreground: #0a0a0a;
+  --sidebar-primary: #466a94;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #f0f0f0;
+  --sidebar-accent-foreground: #0a0a0a;
+  --sidebar-border: #e5e5e5;
+  --sidebar-ring: #466a94;
+  --layer-sources: #466a94; --layer-data: #74aacd; --layer-entities: #5b9e9b; --layer-concepts: #ba7252; --layer-mappings: #dcad81; --layer-rules: #b0ceae;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --logo-outer: #7096c6; --logo-middle: #62a8a4; --logo-core: #c4764f;
+  --background: #0a0a0a;
+  --foreground: #fafafa;
+  --card: #171717;
+  --card-foreground: #fafafa;
+  --popover: #1c1c1c;
+  --popover-foreground: #fafafa;
+  --primary: #789dc9;
+  --primary-foreground: #0a0a0a;
+  --secondary: #262626;
+  --secondary-foreground: #fafafa;
+  --muted: #262626;
+  --muted-foreground: #a1a1a1;
+  --accent: #2b2b2b;
+  --accent-foreground: #fafafa;
+  --destructive: #ff6467;
+  --success: #84c9b0;
+  --warning: #e0b080;
+  --info: #789dc9;
+  --border: #282828;
+  --input: #363636;
+  --ring: #789dc9;
+  --sidebar: #111111;
+  --sidebar-foreground: #fafafa;
+  --sidebar-primary: #789dc9;
+  --sidebar-primary-foreground: #0a0a0a;
+  --sidebar-accent: #262626;
+  --sidebar-accent-foreground: #fafafa;
+  --sidebar-border: #282828;
+  --sidebar-ring: #789dc9;
+  --layer-sources: #5f87b8; --layer-data: #a6d6e8; --layer-entities: #5b9e9b; --layer-concepts: #ba7252; --layer-mappings: #dcad81; --layer-rules: #b0ceae;
+}
+
+/* Text sizes, a step below Tailwind's own. */
+@theme {
+  --text-xs: 0.6875rem;
+  --text-sm: 0.8125rem;
+  --text-base: 0.9375rem;
+  --text-lg: 1.0625rem;
+  --text-xl: 1.1875rem;
+  --text-2xl: 1.375rem;
+}
+
+/* iOS zooms into a focused field with text below 16px. */
+@media (width < 48rem) { :root { --text-base: 1rem; } }
+
+@theme inline {
+  --font-sans: system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-info: var(--info);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * { @apply border-border outline-ring/50; }
+  html, body, #root { height: 100%; }
+  body { @apply bg-background text-foreground text-sm antialiased; }
+  h1, h2, h3 { text-wrap: balance; }
+  button:not(:disabled), [role="button"]:not(:disabled) { cursor: pointer; }
+}
+
+/* A link inside text or a table cell. */
+@utility link { @apply font-medium underline-offset-4 hover:underline focus-visible:underline; }
+
+/* Opening: the curves grow from the core outwards in the centre, then move aside for the word. */
+.logo-reveal { overflow: visible; }
+.logo-reveal :is(.logo-core, .logo-middle, .logo-outer) { transform-origin: 41px 62px; animation: logo-grow .5s cubic-bezier(.22, 1, .36, 1) both; }
+.logo-reveal .logo-middle { animation-delay: .12s; }
+.logo-reveal .logo-outer { animation-delay: .24s; }
+.logo-reveal .logo-mark { animation: logo-aside .8s .6s cubic-bezier(.22, 1, .36, 1) both; }
+.logo-reveal .logo-word { animation: logo-word .7s .95s cubic-bezier(.22, 1, .36, 1) both; }
+@keyframes logo-grow { from { opacity: 0; transform: scale(.7); } }
+@keyframes logo-aside { from { transform: translateX(2039px); } }
+@keyframes logo-word { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 -1% 0 0); } }
+
+/* Working: the same order, over and over. */
+.logo-working :is(.logo-core, .logo-middle, .logo-outer) { animation: logo-wave 1.6s ease-in-out infinite; }
+.logo-working .logo-middle { animation-delay: .2s; }
+.logo-working .logo-outer { animation-delay: .4s; }
+@keyframes logo-wave { 0%, 70%, 100% { opacity: .25; } 30% { opacity: 1; } }
+
+/* Playing, after a click on the logo in the sidebar: the curves duck and spring up from the inside
+   out, rings spread from them, and the letters hop as the wave passes. */
+.logo-ripples { display: none; }
+.logo-playing { overflow: visible; }
+.logo-playing :is(.logo-core, .logo-middle, .logo-outer, .logo-ripples path) { transform-origin: 41px 62px; }
+.logo-playing :is(.logo-core, .logo-middle, .logo-outer) { animation: logo-spring .9s ease-in-out both; }
+.logo-playing .logo-middle { animation-delay: .07s; }
+.logo-playing .logo-outer { animation-delay: .14s; }
+.logo-playing .logo-ripples { display: inline; }
+.logo-playing .logo-ripples path { animation: logo-ripple 1s cubic-bezier(.16, .8, .4, 1) .3s both; }
+.logo-playing .logo-ripples path:nth-child(2) { animation-delay: .45s; }
+.logo-playing .logo-ripples path:nth-child(3) { animation-delay: .6s; }
+.logo-playing :is(.logo-letter, .logo-dot) { transform-box: fill-box; transform-origin: 50% 100%; animation: logo-hop .6s ease-in-out calc(.38s + var(--i) * .055s) both; }
+.logo-playing .logo-dot { animation-name: logo-dot; }
+@keyframes logo-spring {
+  25% { transform: scale(1.1, .5); }
+  50% { transform: scale(.9, 1.3); }
+  70% { transform: scale(1.05, .88); }
+  85% { transform: scale(.98, 1.06); }
+}
+@keyframes logo-ripple { 0% { opacity: 0; transform: scale(1); } 15% { opacity: .9; } 100% { opacity: 0; transform: scale(2.1); } }
+@keyframes logo-hop {
+  35% { transform: translateY(-190px) scale(.96, 1.06); }
+  65% { transform: scale(1.08, .86); }
+  82% { transform: translateY(-35px); }
+}
+@keyframes logo-dot { 45% { transform: translateY(-330px); } 75% { transform: translateY(50px); } }
+
+/* What cannot be used now still says why, in its tooltip (see components/ui/tip.tsx). */
+:is(button, [role^="menuitem"]):is(:disabled, [data-disabled])[data-tip] { pointer-events: auto !important; cursor: not-allowed; }
+
+/* Placeholders: a shine passes over shadcn's Skeleton. They appear late, so that quick answers show none. */
+[data-slot="skeleton"] {
+  background: linear-gradient(100deg, transparent 40%, color-mix(in oklab, var(--foreground) 7%, transparent) 50%, transparent 60%) 0 0 / 300% 100% color-mix(in oklab, var(--foreground) 7%, transparent);
+  animation: skeleton-shine 1.8s linear infinite;
+}
+@keyframes skeleton-shine { from { background-position: 100% 0; } to { background-position: 0 0; } }
+.loading-in { animation: loading-in .25s .15s ease-out both; }
+[data-slot="skeleton"].loading-in { animation: loading-in .25s .15s ease-out both, skeleton-shine 1.8s linear infinite; }
+@keyframes loading-in { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .logo-reveal *, .logo-working *, .logo-playing *, [data-slot="skeleton"] { animation: none !important; } .logo-playing .logo-ripples { display: none; } }
+
+/* The graph canvas builds these elements itself (graph/graphview.js). */
+.viz canvas { display: block; width: 100%; height: 100%; cursor: grab; touch-action: none; }
+.viz canvas.over { cursor: pointer; }
+.viz canvas.dragging { cursor: grabbing; }
+.viz .labels { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.viz .labels span { position: absolute; top: 0; left: 0; font-size: 11px; font-weight: 500; line-height: 14px; white-space: nowrap; text-shadow: 0 0 2px var(--background), 0 0 2px var(--background), 0 0 4px var(--background); }
+.viz .labels .strong { font-weight: 600; z-index: 1; }
+.viz .labels .over { padding: 0 4px; border-radius: 5px; background: color-mix(in oklab, var(--background) 72%, transparent); }
+.viz .labels .layer { color: var(--muted-foreground); }
+.viz .tip { position: absolute; pointer-events: none; max-width: 360px; padding: 6px 9px; font-size: 12px; background: var(--popover); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: 0 6px 24px rgb(0 0 0 / .18); }
+.viz .tip .k { font-size: 11px; color: var(--muted-foreground); }
+.viz .perf { position: absolute; left: 14px; bottom: 10px; font-size: 11px; color: var(--muted-foreground); font-variant-numeric: tabular-nums; }
+.viz .nogl { position: absolute; inset: 0; display: grid; place-items: center; padding: 24px; text-align: center; color: var(--muted-foreground); }

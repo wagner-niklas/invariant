@@ -1,0 +1,14 @@
+{
+  "tables": {
+    "clients": {
+      "comment": "CRM accounts exported nightly from the sales CRM.",
+      "primary_key": [
+        "client_id"
+      ],
+      "columns": {
+        "country_name": "Country of the account, English name.",
+        "client_name": "Account display name."
+      }
+    }
+  }
+}

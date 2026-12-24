@@ -1,0 +1,61 @@
+# What the project promises is tested on every commit: the round trip of an export (leaving), the SQL
+# that is pushed down (pushdown, grouped), an old number reproduced (receipts), and who may see what
+# (permissions, around, accounts). The server's tests check that openapi.json matches its routes and
+# the typecheck that the web app's types match openapi.json.
+name: ci
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_PASSWORD: ci-only
+        ports: ['5432:5432']
+        options: --health-cmd "pg_isready -U postgres" --health-interval 5s --health-retries 20
+    env:
+      # A test that needs a variable is skipped without it, so keep these.
+      INVARIANT_TEST_PG_OWNER: postgres://postgres:ci-only@127.0.0.1:5432/postgres
+      INVARIANT_TEST_PG: postgres://invariant_reader:invariant-demo-reader@127.0.0.1:5432/erp
+      # The runner's disk is small; this build folder is thrown away.
+      CARGO_PROFILE_DEV_DEBUG: '0'
+      CARGO_INCREMENTAL: '0'
+      INVARIANT_TARGET_LIMIT_GB: '1000'
+    steps:
+      - uses: actions/checkout@v7
+      - name: Make room
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.5.0
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - uses: extractions/setup-just@v3
+      - name: C++ toolchain for RocksDB
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends clang libclang-dev cmake
+      - uses: Swatinem/rust-cache@v2
+      - name: Test database
+        env:
+          PGPASSWORD: ci-only
+        run: |
+          psql -h 127.0.0.1 -U postgres -c 'CREATE DATABASE erp'
+          psql -h 127.0.0.1 -U postgres -d erp -v ON_ERROR_STOP=1 -q -f tests/data/shipping/erp.sql
+      - name: Web packages
+        run: just setup
+      - name: Format, lints and types
+        run: just check
+      - name: Tests
+        run: just test

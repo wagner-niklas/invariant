@@ -1,0 +1,313 @@
+# The vocabulary an organisation starts with. It is data: no part of the engine knows these lists,
+# and everybody can change them, remove them or publish others.
+#
+# list  | address | title | source | class | comment of the class | kind of entry in its address
+# after | the property and the entry that all entries of the list have
+# entry | codes, the one in its address first | names | other names
+#
+# Names are written as `en:Germany; de:Deutschland`.
+
+list | iso3166-1 | Countries (ISO 3166-1) | https://www.iso.org/iso-3166-country-codes.html | Country | A sovereign state as identified by ISO 3166-1. | country
+entry | DEU DE | en:Germany; de:Deutschland
+entry | USA US | en:United States; de:Vereinigte Staaten | en:United States of America; en:USA; en:U.S.
+entry | FRA FR | en:France; de:Frankreich
+entry | GBR GB | en:United Kingdom; de:Vereinigtes Königreich | en:UK; en:Great Britain
+entry | NLD NL | en:Netherlands; de:Niederlande | en:The Netherlands
+entry | AUT AT | en:Austria; de:Österreich
+entry | CHE CH | en:Switzerland; de:Schweiz
+entry | ITA IT | en:Italy; de:Italien
+entry | ESP ES | en:Spain; de:Spanien
+entry | POL PL | en:Poland; de:Polen
+entry | BEL BE | en:Belgium; de:Belgien
+entry | DNK DK | en:Denmark; de:Dänemark
+entry | SWE SE | en:Sweden; de:Schweden
+entry | CAN CA | en:Canada; de:Kanada
+entry | MEX MX | en:Mexico; de:Mexiko
+entry | JPN JP | en:Japan
+entry | CHN CN | en:China
+entry | IND IN | en:India; de:Indien
+entry | BRA BR | en:Brazil; de:Brasilien
+entry | GEO GE | en:Georgia; de:Georgien
+entry | AFG AF | en:Afghanistan
+entry | ALA AX | en:Åland Islands
+entry | ALB AL | en:Albania; de:Albanien
+entry | DZA DZ | en:Algeria; de:Algerien
+entry | ASM AS | en:American Samoa
+entry | AND AD | en:Andorra
+entry | AGO AO | en:Angola
+entry | AIA AI | en:Anguilla
+entry | ATA AQ | en:Antarctica; de:Antarktis
+entry | ATG AG | en:Antigua and Barbuda
+entry | ARG AR | en:Argentina; de:Argentinien
+entry | ARM AM | en:Armenia; de:Armenien
+entry | ABW AW | en:Aruba
+entry | AUS AU | en:Australia; de:Australien
+entry | AZE AZ | en:Azerbaijan; de:Aserbaidschan
+entry | BHS BS | en:Bahamas
+entry | BHR BH | en:Bahrain
+entry | BGD BD | en:Bangladesh; de:Bangladesch
+entry | BRB BB | en:Barbados
+entry | BLR BY | en:Belarus
+entry | BLZ BZ | en:Belize
+entry | BEN BJ | en:Benin
+entry | BMU BM | en:Bermuda
+entry | BTN BT | en:Bhutan
+entry | BOL BO | en:Bolivia; de:Bolivien
+entry | BES BQ | en:Bonaire, Sint Eustatius and Saba
+entry | BIH BA | en:Bosnia and Herzegovina; de:Bosnien und Herzegowina
+entry | BWA BW | en:Botswana
+entry | BVT BV | en:Bouvet Island
+entry | IOT IO | en:British Indian Ocean Territory
+entry | BRN BN | en:Brunei
+entry | BGR BG | en:Bulgaria; de:Bulgarien
+entry | BFA BF | en:Burkina Faso
+entry | BDI BI | en:Burundi
+entry | CPV CV | en:Cabo Verde; de:Kap Verde
+entry | KHM KH | en:Cambodia; de:Kambodscha
+entry | CMR CM | en:Cameroon; de:Kamerun
+entry | CYM KY | en:Cayman Islands
+entry | CAF CF | en:Central African Republic; de:Zentralafrikanische Republik
+entry | TCD TD | en:Chad; de:Tschad
+entry | CHL CL | en:Chile
+entry | CXR CX | en:Christmas Island
+entry | CCK CC | en:Cocos (Keeling) Islands
+entry | COL CO | en:Colombia; de:Kolumbien
+entry | COM KM | en:Comoros; de:Komoren
+entry | COG CG | en:Republic of the Congo; de:Republik Kongo
+entry | COD CD | en:Democratic Republic of the Congo; de:Demokratische Republik Kongo
+entry | COK CK | en:Cook Islands
+entry | CRI CR | en:Costa Rica
+entry | CIV CI | en:Côte d'Ivoire; de:Elfenbeinküste | en:Ivory Coast
+entry | HRV HR | en:Croatia; de:Kroatien
+entry | CUB CU | en:Cuba; de:Kuba
+entry | CUW CW | en:Curaçao
+entry | CYP CY | en:Cyprus; de:Zypern
+entry | CZE CZ | en:Czechia; de:Tschechien | en:Czech Republic
+entry | DJI DJ | en:Djibouti; de:Dschibuti
+entry | DMA DM | en:Dominica
+entry | DOM DO | en:Dominican Republic; de:Dominikanische Republik
+entry | ECU EC | en:Ecuador
+entry | EGY EG | en:Egypt; de:Ägypten
+entry | SLV SV | en:El Salvador
+entry | GNQ GQ | en:Equatorial Guinea; de:Äquatorialguinea
+entry | ERI ER | en:Eritrea
+entry | EST EE | en:Estonia; de:Estland
+entry | SWZ SZ | en:Eswatini
+entry | ETH ET | en:Ethiopia; de:Äthiopien
+entry | FLK FK | en:Falkland Islands
+entry | FRO FO | en:Faroe Islands; de:Färöer
+entry | FJI FJ | en:Fiji; de:Fidschi
+entry | FIN FI | en:Finland; de:Finnland
+entry | GUF GF | en:French Guiana
+entry | PYF PF | en:French Polynesia
+entry | ATF TF | en:French Southern Territories
+entry | GAB GA | en:Gabon; de:Gabun
+entry | GMB GM | en:Gambia
+entry | GHA GH | en:Ghana
+entry | GIB GI | en:Gibraltar
+entry | GRC GR | en:Greece; de:Griechenland
+entry | GRL GL | en:Greenland; de:Grönland
+entry | GRD GD | en:Grenada
+entry | GLP GP | en:Guadeloupe
+entry | GUM GU | en:Guam
+entry | GTM GT | en:Guatemala
+entry | GGY GG | en:Guernsey
+entry | GIN GN | en:Guinea
+entry | GNB GW | en:Guinea-Bissau
+entry | GUY GY | en:Guyana
+entry | HTI HT | en:Haiti
+entry | HMD HM | en:Heard Island and McDonald Islands
+entry | VAT VA | en:Holy See; de:Vatikanstadt
+entry | HND HN | en:Honduras
+entry | HKG HK | en:Hong Kong; de:Hongkong
+entry | HUN HU | en:Hungary; de:Ungarn
+entry | ISL IS | en:Iceland; de:Island
+entry | IDN ID | en:Indonesia; de:Indonesien
+entry | IRN IR | en:Iran
+entry | IRQ IQ | en:Iraq; de:Irak
+entry | IRL IE | en:Ireland; de:Irland
+entry | IMN IM | en:Isle of Man
+entry | ISR IL | en:Israel
+entry | JAM JM | en:Jamaica; de:Jamaika
+entry | JEY JE | en:Jersey
+entry | JOR JO | en:Jordan; de:Jordanien
+entry | KAZ KZ | en:Kazakhstan; de:Kasachstan
+entry | KEN KE | en:Kenya; de:Kenia
+entry | KIR KI | en:Kiribati
+entry | PRK KP | en:North Korea; de:Nordkorea
+entry | KOR KR | en:South Korea; de:Südkorea | en:Korea, Republic of
+entry | KWT KW | en:Kuwait
+entry | KGZ KG | en:Kyrgyzstan; de:Kirgisistan
+entry | LAO LA | en:Laos
+entry | LVA LV | en:Latvia; de:Lettland
+entry | LBN LB | en:Lebanon; de:Libanon
+entry | LSO LS | en:Lesotho
+entry | LBR LR | en:Liberia
+entry | LBY LY | en:Libya; de:Libyen
+entry | LIE LI | en:Liechtenstein
+entry | LTU LT | en:Lithuania; de:Litauen
+entry | LUX LU | en:Luxembourg; de:Luxemburg
+entry | MAC MO | en:Macao
+entry | MDG MG | en:Madagascar; de:Madagaskar
+entry | MWI MW | en:Malawi
+entry | MYS MY | en:Malaysia
+entry | MDV MV | en:Maldives; de:Malediven
+entry | MLI ML | en:Mali
+entry | MLT MT | en:Malta
+entry | MHL MH | en:Marshall Islands
+entry | MTQ MQ | en:Martinique
+entry | MRT MR | en:Mauritania; de:Mauretanien
+entry | MUS MU | en:Mauritius
+entry | MYT YT | en:Mayotte
+entry | FSM FM | en:Micronesia; de:Mikronesien
+entry | MDA MD | en:Moldova; de:Moldau
+entry | MCO MC | en:Monaco
+entry | MNG MN | en:Mongolia; de:Mongolei
+entry | MNE ME | en:Montenegro
+entry | MSR MS | en:Montserrat
+entry | MAR MA | en:Morocco; de:Marokko
+entry | MOZ MZ | en:Mozambique; de:Mosambik
+entry | MMR MM | en:Myanmar
+entry | NAM NA | en:Namibia
+entry | NRU NR | en:Nauru
+entry | NPL NP | en:Nepal
+entry | NCL NC | en:New Caledonia; de:Neukaledonien
+entry | NZL NZ | en:New Zealand; de:Neuseeland
+entry | NIC NI | en:Nicaragua
+entry | NER NE | en:Niger
+entry | NGA NG | en:Nigeria
+entry | NIU NU | en:Niue
+entry | NFK NF | en:Norfolk Island
+entry | MKD MK | en:North Macedonia; de:Nordmazedonien
+entry | MNP MP | en:Northern Mariana Islands
+entry | NOR NO | en:Norway; de:Norwegen
+entry | OMN OM | en:Oman
+entry | PAK PK | en:Pakistan
+entry | PLW PW | en:Palau
+entry | PSE PS | en:Palestine; de:Palästina
+entry | PAN PA | en:Panama
+entry | PNG PG | en:Papua New Guinea; de:Papua-Neuguinea
+entry | PRY PY | en:Paraguay
+entry | PER PE | en:Peru
+entry | PHL PH | en:Philippines; de:Philippinen
+entry | PCN PN | en:Pitcairn
+entry | PRT PT | en:Portugal
+entry | PRI PR | en:Puerto Rico
+entry | QAT QA | en:Qatar; de:Katar
+entry | REU RE | en:Réunion
+entry | ROU RO | en:Romania; de:Rumänien
+entry | RUS RU | en:Russia; de:Russland | en:Russian Federation
+entry | RWA RW | en:Rwanda; de:Ruanda
+entry | BLM BL | en:Saint Barthélemy
+entry | SHN SH | en:Saint Helena, Ascension and Tristan da Cunha
+entry | KNA KN | en:Saint Kitts and Nevis
+entry | LCA LC | en:Saint Lucia
+entry | MAF MF | en:Saint Martin
+entry | SPM PM | en:Saint Pierre and Miquelon
+entry | VCT VC | en:Saint Vincent and the Grenadines
+entry | WSM WS | en:Samoa
+entry | SMR SM | en:San Marino
+entry | STP ST | en:Sao Tome and Principe
+entry | SAU SA | en:Saudi Arabia; de:Saudi-Arabien
+entry | SEN SN | en:Senegal
+entry | SRB RS | en:Serbia; de:Serbien
+entry | SYC SC | en:Seychelles; de:Seychellen
+entry | SLE SL | en:Sierra Leone
+entry | SGP SG | en:Singapore; de:Singapur
+entry | SXM SX | en:Sint Maarten
+entry | SVK SK | en:Slovakia; de:Slowakei
+entry | SVN SI | en:Slovenia; de:Slowenien
+entry | SLB SB | en:Solomon Islands
+entry | SOM SO | en:Somalia
+entry | ZAF ZA | en:South Africa; de:Südafrika
+entry | SGS GS | en:South Georgia and the South Sandwich Islands
+entry | SSD SS | en:South Sudan; de:Südsudan
+entry | LKA LK | en:Sri Lanka
+entry | SDN SD | en:Sudan
+entry | SUR SR | en:Suriname
+entry | SJM SJ | en:Svalbard and Jan Mayen
+entry | SYR SY | en:Syria; de:Syrien
+entry | TWN TW | en:Taiwan
+entry | TJK TJ | en:Tajikistan; de:Tadschikistan
+entry | TZA TZ | en:Tanzania; de:Tansania
+entry | THA TH | en:Thailand
+entry | TLS TL | en:Timor-Leste
+entry | TGO TG | en:Togo
+entry | TKL TK | en:Tokelau
+entry | TON TO | en:Tonga
+entry | TTO TT | en:Trinidad and Tobago
+entry | TUN TN | en:Tunisia; de:Tunesien
+entry | TUR TR | en:Türkiye; de:Türkei | en:Turkey
+entry | TKM TM | en:Turkmenistan
+entry | TCA TC | en:Turks and Caicos Islands
+entry | TUV TV | en:Tuvalu
+entry | UGA UG | en:Uganda
+entry | UKR UA | en:Ukraine
+entry | ARE AE | en:United Arab Emirates; de:Vereinigte Arabische Emirate
+entry | UMI UM | en:United States Minor Outlying Islands
+entry | URY UY | en:Uruguay
+entry | UZB UZ | en:Uzbekistan; de:Usbekistan
+entry | VUT VU | en:Vanuatu
+entry | VEN VE | en:Venezuela
+entry | VNM VN | en:Vietnam | en:Viet Nam
+entry | VGB VG | en:British Virgin Islands
+entry | VIR VI | en:U.S. Virgin Islands
+entry | WLF WF | en:Wallis and Futuna
+entry | ESH EH | en:Western Sahara
+entry | YEM YE | en:Yemen; de:Jemen
+entry | ZMB ZM | en:Zambia; de:Sambia
+entry | ZWE ZW | en:Zimbabwe; de:Simbabwe
+
+list | iso3166-2-us | Country subdivisions (ISO 3166-2:US) | https://www.iso.org/obp/ui/#iso:code:3166:US | Subdivision | A principal subdivision as identified by ISO 3166-2. | us-state
+after | subdivisionOf | country/USA
+entry | DE US-DE | en:Delaware
+entry | CA US-CA | en:California
+entry | NY US-NY | en:New York
+entry | TX US-TX | en:Texas
+entry | FL US-FL | en:Florida
+entry | WA US-WA | en:Washington
+entry | IL US-IL | en:Illinois
+entry | PA US-PA | en:Pennsylvania
+entry | MA US-MA | en:Massachusetts
+entry | GA US-GA | en:Georgia
+entry | NJ US-NJ | en:New Jersey
+entry | OH US-OH | en:Ohio
+entry | CO US-CO | en:Colorado
+entry | OR US-OR | en:Oregon
+entry | AL US-AL | en:Alabama
+entry | AK US-AK | en:Alaska
+entry | AZ US-AZ | en:Arizona
+entry | AR US-AR | en:Arkansas
+entry | CT US-CT | en:Connecticut
+entry | DC US-DC | en:District of Columbia
+entry | HI US-HI | en:Hawaii
+entry | ID US-ID | en:Idaho
+entry | IN US-IN | en:Indiana
+entry | IA US-IA | en:Iowa
+entry | KS US-KS | en:Kansas
+entry | KY US-KY | en:Kentucky
+entry | LA US-LA | en:Louisiana
+entry | ME US-ME | en:Maine
+entry | MD US-MD | en:Maryland
+entry | MI US-MI | en:Michigan
+entry | MN US-MN | en:Minnesota
+entry | MS US-MS | en:Mississippi
+entry | MO US-MO | en:Missouri
+entry | MT US-MT | en:Montana
+entry | NE US-NE | en:Nebraska
+entry | NV US-NV | en:Nevada
+entry | NH US-NH | en:New Hampshire
+entry | NM US-NM | en:New Mexico
+entry | NC US-NC | en:North Carolina
+entry | ND US-ND | en:North Dakota
+entry | OK US-OK | en:Oklahoma
+entry | RI US-RI | en:Rhode Island
+entry | SC US-SC | en:South Carolina
+entry | SD US-SD | en:South Dakota
+entry | TN US-TN | en:Tennessee
+entry | UT US-UT | en:Utah
+entry | VT US-VT | en:Vermont
+entry | VA US-VA | en:Virginia
+entry | WV US-WV | en:West Virginia
+entry | WI US-WI | en:Wisconsin
+entry | WY US-WY | en:Wyoming

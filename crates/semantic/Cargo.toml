@@ -1,0 +1,44 @@
+[package]
+name = "invariant-semantic"
+description = "The knowledge model: store, mappings, review, SHACL and exports"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[features]
+default = ["validation"]
+# RDF 1.2, SHACL validation and exports. Only the benchmark leaves this out: they switch on RDF 1.2
+# in Oxigraph, which rdf-fusion does not support. Without it, the functions that check a revision
+# do not exist, so nothing can publish unchecked by accident.
+validation = ["oxigraph/rdf-12", "dep:shacl", "dep:rudof_rdf"]
+
+[dependencies]
+invariant-state = { path = "../state" }
+invariant-core = { path = "../core" }
+invariant-ledger = { path = "../ledger" }
+spargebra = "0.4.9"
+oxigraph.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+schemars = "1"
+serde_yaml.workspace = true
+anyhow.workspace = true
+uuid.workspace = true
+chrono.workspace = true
+sha2.workspace = true
+hex.workspace = true
+parking_lot.workspace = true
+arc-swap.workspace = true
+unicode-normalization.workspace = true
+rustc-hash = "2"
+zip = { version = "9", default-features = false, features = ["deflate"] }
+shacl = { version = "=0.3.50", default-features = false, optional = true }
+rudof_rdf = { version = "=0.3.50", default-features = false, optional = true }
+sqlparser.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[lints]
+workspace = true

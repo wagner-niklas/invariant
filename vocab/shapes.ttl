@@ -1,0 +1,183 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rr: <http://www.w3.org/ns/r2rml#> .
+@prefix csvw: <http://www.w3.org/ns/csvw#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix inv: <https://w3id.org/invariant/ns#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Relative IRIs resolve under the installation namespace. Existing shape and
+# property-shape IRIs retain their original names.
+
+<ontology/shapes#FieldValueShape> a sh:NodeShape ;
+    sh:targetClass inv:FieldValue ;
+    sh:property <ontology/shapes#FieldValueShape-p1>, <ontology/shapes#FieldValueShape-p2>, <ontology/shapes#FieldValueShape-p3>, <ontology/shapes#FieldValueShape-p4>, <ontology/shapes#FieldValueShape-p5> ;
+    sh:not <ontology/shapes#ContradictoryValueShape> .
+
+<ontology/shapes#FieldValueShape-p1> sh:path inv:field ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:nodeKind sh:IRI ;
+    sh:class csvw:Column .
+
+<ontology/shapes#FieldValueShape-p2> sh:path inv:value ;
+    sh:minCount 1 ;
+    sh:datatype xsd:string .
+
+<ontology/shapes#FieldValueShape-p3> sh:path inv:denotes ;
+    sh:maxCount 1 ;
+    sh:nodeKind sh:IRI .
+
+<ontology/shapes#FieldValueShape-p4> sh:path inv:matchedIn ;
+    sh:maxCount 1 ;
+    sh:nodeKind sh:IRI .
+
+<ontology/shapes#FieldValueShape-p5> sh:path inv:excludedFrom ;
+    sh:maxCount 1 ;
+    sh:nodeKind sh:IRI .
+
+# A value cannot denote an entry and be excluded from the dictionary at the same time.
+<ontology/shapes#ContradictoryValueShape> a sh:NodeShape ;
+    sh:property <ontology/shapes#ContradictoryValueShape-p1>, <ontology/shapes#ContradictoryValueShape-p2> .
+
+<ontology/shapes#ContradictoryValueShape-p1> sh:path inv:denotes ;
+    sh:minCount 1 .
+
+<ontology/shapes#ContradictoryValueShape-p2> sh:path inv:excludedFrom ;
+    sh:minCount 1 .
+
+<ontology/shapes#MappingAssertionShape> a sh:NodeShape ;
+    sh:targetClass inv:MappingAssertion ;
+    sh:property <ontology/shapes#MappingAssertionShape-p4>, <ontology/shapes#MappingAssertionShape-p5>, <ontology/shapes#MappingAssertionShape-p6>, <ontology/shapes#MappingAssertionShape-p7> .
+
+<ontology/shapes#MappingAssertionShape-p4> sh:path rdf:subject ;
+    sh:minCount 1 ;
+    sh:maxCount 1 .
+
+<ontology/shapes#MappingAssertionShape-p5> sh:path rdf:object ;
+    sh:minCount 1 ;
+    sh:maxCount 1 .
+
+<ontology/shapes#MappingAssertionShape-p6> sh:path inv:method ;
+    sh:minCount 1 .
+
+<ontology/shapes#MappingAssertionShape-p7> sh:path inv:confidence ;
+    sh:maxCount 1 ;
+    sh:datatype xsd:double .
+
+<ontology/shapes#LinkAssertionShape> a sh:NodeShape ;
+    sh:targetClass inv:LinkAssertion ;
+    sh:property <ontology/shapes#LinkAssertionShape-p8>, <ontology/shapes#LinkAssertionShape-p9>, <ontology/shapes#LinkAssertionShape-p10> .
+
+<ontology/shapes#LinkAssertionShape-p8> sh:path rdf:predicate ;
+    sh:minCount 1 ;
+    sh:maxCount 1 .
+
+<ontology/shapes#LinkAssertionShape-p9> sh:path dct:license ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:nodeKind sh:IRI .
+
+<ontology/shapes#LinkAssertionShape-p10> sh:path rdf:object ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:nodeKind sh:IRI .
+
+<ontology/shapes#ColumnShape> a sh:NodeShape ;
+    sh:targetClass csvw:Column ;
+    sh:property <ontology/shapes#ColumnShape-p11>, <ontology/shapes#ColumnShape-p12>, <ontology/shapes#ColumnShape-p13> .
+
+# A column is read with one value dictionary.
+<ontology/shapes#ColumnShape-p13> sh:path inv:usesCodeList ;
+    sh:maxCount 1 ;
+    sh:nodeKind sh:IRI .
+
+<ontology/shapes#ColumnShape-p11> sh:path dct:isPartOf ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:class csvw:Table .
+
+<ontology/shapes#ColumnShape-p12> sh:path inv:dataType ;
+    sh:minCount 1 ;
+    sh:maxCount 1 .
+
+<ontology/shapes#ConceptShape> a sh:NodeShape ;
+    sh:targetClass skos:Concept ;
+    sh:property <ontology/shapes#ConceptShape-p13>, <ontology/shapes#ConceptShape-p14> .
+
+<ontology/shapes#ConceptShape-p13> sh:path skos:prefLabel ;
+    sh:minCount 1 ;
+    sh:uniqueLang true .
+
+<ontology/shapes#ConceptShape-p14> sh:path skos:inScheme ;
+    sh:minCount 1 ;
+    sh:nodeKind sh:IRI .
+
+<ontology/shapes#ViewShape> a sh:NodeShape ;
+    sh:targetClass rr:R2RMLView ;
+    sh:property <ontology/shapes#ViewShape-p15>, <ontology/shapes#ViewShape-p16>, <ontology/shapes#ViewShape-p17> .
+
+<ontology/shapes#ViewShape-p15> sh:path dct:identifier ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:pattern "^[a-z][a-z0-9_]{0,62}$" .
+
+<ontology/shapes#ViewShape-p16> sh:path rr:sqlQuery ;
+    sh:minCount 1 ;
+    sh:maxCount 1 .
+
+<ontology/shapes#ViewShape-p17> sh:path dct:title ;
+    sh:minCount 1 .
+
+<ontology/shapes#RuleShape> a sh:NodeShape ;
+    sh:targetClass inv:Rule ;
+    sh:property <ontology/shapes#RuleShape-p18>, <ontology/shapes#RuleShape-p19>, <ontology/shapes#RuleShape-p20>, <ontology/shapes#RuleShape-p21> .
+
+<ontology/shapes#RuleShape-p18> sh:path dct:title ;
+    sh:minCount 1 ;
+    sh:maxCount 1 .
+
+<ontology/shapes#RuleShape-p19> sh:path skos:definition ;
+    sh:minCount 1 ;
+    sh:maxCount 1 .
+
+<ontology/shapes#RuleShape-p20> sh:path inv:appliesTo ;
+    sh:minCount 1 ;
+    sh:nodeKind sh:IRI .
+
+<ontology/shapes#RuleShape-p21> sh:path sh:severity ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:in ( sh:Violation sh:Warning sh:Info ) .
+
+<ontology/shapes#MetricShape> a sh:NodeShape ;
+    sh:targetClass inv:Metric ;
+    sh:property <ontology/shapes#MetricShape-p1>, <ontology/shapes#MetricShape-p2>, <ontology/shapes#MetricShape-p3>, <ontology/shapes#MetricShape-p4> .
+
+<ontology/shapes#MetricShape-p1> sh:path dct:identifier ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:pattern "^[a-z][a-z0-9_]{0,62}$" .
+
+<ontology/shapes#MetricShape-p2> sh:path rr:sqlQuery ;
+    sh:minCount 1 ;
+    sh:maxCount 1 .
+
+<ontology/shapes#MetricShape-p3> sh:path inv:calculates ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:class skos:Concept .
+
+<ontology/shapes#MetricShape-p4> sh:path dct:source ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:nodeKind sh:IRI .
+
+# One definition per term: a concept is calculated in one way.
+<ontology/shapes#CalculatedConceptShape> a sh:NodeShape ;
+    sh:targetObjectsOf inv:calculates ;
+    sh:property <ontology/shapes#CalculatedConceptShape-p1> .
+
+<ontology/shapes#CalculatedConceptShape-p1> sh:path [ sh:inversePath inv:calculates ] ;
+    sh:maxCount 1 .

@@ -1,0 +1,30 @@
+[package]
+name = "invariant-mcp"
+description = "The MCP tools for AI agents"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+invariant-core = { path = "../core" }
+invariant-semantic = { path = "../semantic" }
+invariant-engine = { path = "../engine" }
+invariant-api = { path = "../api" }
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+schemars = "1"
+anyhow.workspace = true
+axum.workspace = true
+rmcp = { version = "=3.17.0", default-features = false, features = ["server", "transport-streamable-http-server"] }
+
+[dev-dependencies]
+reqwest.workspace = true
+invariant-api = { path = "../api", features = ["testing"] }
+invariant-query = { path = "../query" }
+tokio.workspace = true
+tempfile.workspace = true
+
+[lints]
+workspace = true

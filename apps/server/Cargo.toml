@@ -1,0 +1,29 @@
+[package]
+name = "server"
+description = "Starts the server: reads the settings, opens the stores, connects the parts and opens the ports"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "invariant"
+path = "src/main.rs"
+
+[dependencies]
+invariant-semantic = { path = "../../crates/semantic" }
+invariant-query = { path = "../../crates/query" }
+invariant-engine = { path = "../../crates/engine" }
+invariant-api = { path = "../../crates/api" }
+invariant-mcp = { path = "../../crates/mcp" }
+invariant-pgwire = { path = "../../crates/pgwire" }
+anyhow.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+axum.workspace = true
+tracing-subscriber.workspace = true
+rust-embed.workspace = true
+mime_guess.workspace = true
+
+[lints]
+workspace = true

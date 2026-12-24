@@ -1,0 +1,57 @@
+{
+ "about": "Lines, the machines in them, their parts and the work done on them. A machine names the one it belongs to.",
+ "systems": [
+  "erp",
+  "maintenance"
+ ],
+ "relationships": [
+  [
+   "erp.equipment.parent_equipment",
+   "erp.equipment.equipment_no"
+  ],
+  [
+   "erp.components.equipment_no",
+   "erp.equipment.equipment_no"
+  ],
+  [
+   "maintenance.work_orders.equipment",
+   "erp.equipment.equipment_no"
+  ],
+  [
+   "maintenance.work_orders.component_no",
+   "erp.components.component_no"
+  ]
+ ],
+ "types": [
+  {
+   "title": "Equipment",
+   "identifiers": [
+    "erp.equipment.equipment_no"
+   ],
+   "label": "erp.equipment.description",
+   "entities": 80,
+   "properties": [
+    {
+     "title": "Part of",
+     "role": "relationship",
+     "to": "Equipment",
+     "columns": [
+      "erp.equipment.parent_equipment"
+     ],
+     "values": 72
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "sql": "SELECT LABEL(equipment_no) AS machine, count(*) AS parts FROM erp.files.components WHERE equipment_no = 'EQ-1012' GROUP BY 1",
+   "rows": [
+    [
+     "Press 13",
+     3
+    ]
+   ]
+  }
+ ]
+}

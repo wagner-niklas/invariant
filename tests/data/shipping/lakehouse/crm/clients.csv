@@ -1,0 +1,301 @@
+client_id,client_name,country_name,segment
+CL0001,Client 1,Germany,wholesale
+CL0002,Client 2,United Kingdom,enterprise
+CL0003,Client 3,Netherlands,retail
+CL0004,Client 4,United States,wholesale
+CL0005,Client 5,France,enterprise
+CL0006,Client 6,Germany,retail
+CL0007,Client 7,Germany,wholesale
+CL0008,Client 8,United Kingdom,enterprise
+CL0009,Client 9,Netherlands,retail
+CL0010,Client 10,United States,wholesale
+CL0011,Client 11,France,enterprise
+CL0012,Client 12,Germany,retail
+CL0013,Client 13,Germany,wholesale
+CL0014,Client 14,United Kingdom,enterprise
+CL0015,Client 15,Netherlands,retail
+CL0016,Client 16,United States,wholesale
+CL0017,Client 17,France,enterprise
+CL0018,Client 18,Germany,retail
+CL0019,Client 19,Germany,wholesale
+CL0020,Client 20,United Kingdom,enterprise
+CL0021,Client 21,Netherlands,retail
+CL0022,Client 22,United States,wholesale
+CL0023,Client 23,France,enterprise
+CL0024,Client 24,Germany,retail
+CL0025,Client 25,Germany,wholesale
+CL0026,Client 26,United Kingdom,enterprise
+CL0027,Client 27,Netherlands,retail
+CL0028,Client 28,United States,wholesale
+CL0029,Client 29,France,enterprise
+CL0030,Client 30,Germany,retail
+CL0031,Client 31,Germany,wholesale
+CL0032,Client 32,United Kingdom,enterprise
+CL0033,Client 33,Netherlands,retail
+CL0034,Client 34,United States,wholesale
+CL0035,Client 35,France,enterprise
+CL0036,Client 36,Germany,retail
+CL0037,Client 37,Germany,wholesale
+CL0038,Client 38,United Kingdom,enterprise
+CL0039,Client 39,Netherlands,retail
+CL0040,Client 40,United States,wholesale
+CL0041,Client 41,France,enterprise
+CL0042,Client 42,Germany,retail
+CL0043,Client 43,Germany,wholesale
+CL0044,Client 44,United Kingdom,enterprise
+CL0045,Client 45,Netherlands,retail
+CL0046,Client 46,United States,wholesale
+CL0047,Client 47,France,enterprise
+CL0048,Client 48,Germany,retail
+CL0049,Client 49,Germany,wholesale
+CL0050,Client 50,United Kingdom,enterprise
+CL0051,Client 51,Netherlands,retail
+CL0052,Client 52,United States,wholesale
+CL0053,Client 53,France,enterprise
+CL0054,Client 54,Germany,retail
+CL0055,Client 55,Germany,wholesale
+CL0056,Client 56,United Kingdom,enterprise
+CL0057,Client 57,Netherlands,retail
+CL0058,Client 58,United States,wholesale
+CL0059,Client 59,France,enterprise
+CL0060,Client 60,Germany,retail
+CL0061,Client 61,Germany,wholesale
+CL0062,Client 62,United Kingdom,enterprise
+CL0063,Client 63,Netherlands,retail
+CL0064,Client 64,United States,wholesale
+CL0065,Client 65,France,enterprise
+CL0066,Client 66,Germany,retail
+CL0067,Client 67,Germany,wholesale
+CL0068,Client 68,United Kingdom,enterprise
+CL0069,Client 69,Netherlands,retail
+CL0070,Client 70,United States,wholesale
+CL0071,Client 71,France,enterprise
+CL0072,Client 72,Germany,retail
+CL0073,Client 73,Germany,wholesale
+CL0074,Client 74,United Kingdom,enterprise
+CL0075,Client 75,Netherlands,retail
+CL0076,Client 76,United States,wholesale
+CL0077,Client 77,France,enterprise
+CL0078,Client 78,Germany,retail
+CL0079,Client 79,Germany,wholesale
+CL0080,Client 80,United Kingdom,enterprise
+CL0081,Client 81,Netherlands,retail
+CL0082,Client 82,United States,wholesale
+CL0083,Client 83,France,enterprise
+CL0084,Client 84,Germany,retail
+CL0085,Client 85,Germany,wholesale
+CL0086,Client 86,United Kingdom,enterprise
+CL0087,Client 87,Netherlands,retail
+CL0088,Client 88,United States,wholesale
+CL0089,Client 89,France,enterprise
+CL0090,Client 90,Germany,retail
+CL0091,Client 91,Germany,wholesale
+CL0092,Client 92,United Kingdom,enterprise
+CL0093,Client 93,Netherlands,retail
+CL0094,Client 94,United States,wholesale
+CL0095,Client 95,France,enterprise
+CL0096,Client 96,Germany,retail
+CL0097,Client 97,Germany,wholesale
+CL0098,Client 98,United Kingdom,enterprise
+CL0099,Client 99,Netherlands,retail
+CL0100,Client 100,United States,wholesale
+CL0101,Client 101,France,enterprise
+CL0102,Client 102,Germany,retail
+CL0103,Client 103,Germany,wholesale
+CL0104,Client 104,United Kingdom,enterprise
+CL0105,Client 105,Netherlands,retail
+CL0106,Client 106,United States,wholesale
+CL0107,Client 107,France,enterprise
+CL0108,Client 108,Germany,retail
+CL0109,Client 109,Germany,wholesale
+CL0110,Client 110,United Kingdom,enterprise
+CL0111,Client 111,Netherlands,retail
+CL0112,Client 112,United States,wholesale
+CL0113,Client 113,France,enterprise
+CL0114,Client 114,Germany,retail
+CL0115,Client 115,Germany,wholesale
+CL0116,Client 116,United Kingdom,enterprise
+CL0117,Client 117,Netherlands,retail
+CL0118,Client 118,United States,wholesale
+CL0119,Client 119,France,enterprise
+CL0120,Client 120,Germany,retail
+CL0121,Client 121,Germany,wholesale
+CL0122,Client 122,United Kingdom,enterprise
+CL0123,Client 123,Netherlands,retail
+CL0124,Client 124,United States,wholesale
+CL0125,Client 125,France,enterprise
+CL0126,Client 126,Germany,retail
+CL0127,Client 127,Germany,wholesale
+CL0128,Client 128,United Kingdom,enterprise
+CL0129,Client 129,Netherlands,retail
+CL0130,Client 130,United States,wholesale
+CL0131,Client 131,France,enterprise
+CL0132,Client 132,Germany,retail
+CL0133,Client 133,Germany,wholesale
+CL0134,Client 134,United Kingdom,enterprise
+CL0135,Client 135,Netherlands,retail
+CL0136,Client 136,United States,wholesale
+CL0137,Client 137,France,enterprise
+CL0138,Client 138,Germany,retail
+CL0139,Client 139,Germany,wholesale
+CL0140,Client 140,United Kingdom,enterprise
+CL0141,Client 141,Netherlands,retail
+CL0142,Client 142,United States,wholesale
+CL0143,Client 143,France,enterprise
+CL0144,Client 144,Germany,retail
+CL0145,Client 145,Germany,wholesale
+CL0146,Client 146,United Kingdom,enterprise
+CL0147,Client 147,Netherlands,retail
+CL0148,Client 148,United States,wholesale
+CL0149,Client 149,France,enterprise
+CL0150,Client 150,Germany,retail
+CL0151,Client 151,Germany,wholesale
+CL0152,Client 152,United Kingdom,enterprise
+CL0153,Client 153,Netherlands,retail
+CL0154,Client 154,United States,wholesale
+CL0155,Client 155,France,enterprise
+CL0156,Client 156,Germany,retail
+CL0157,Client 157,Germany,wholesale
+CL0158,Client 158,United Kingdom,enterprise
+CL0159,Client 159,Netherlands,retail
+CL0160,Client 160,United States,wholesale
+CL0161,Client 161,France,enterprise
+CL0162,Client 162,Germany,retail
+CL0163,Client 163,Germany,wholesale
+CL0164,Client 164,United Kingdom,enterprise
+CL0165,Client 165,Netherlands,retail
+CL0166,Client 166,United States,wholesale
+CL0167,Client 167,France,enterprise
+CL0168,Client 168,Germany,retail
+CL0169,Client 169,Germany,wholesale
+CL0170,Client 170,United Kingdom,enterprise
+CL0171,Client 171,Netherlands,retail
+CL0172,Client 172,United States,wholesale
+CL0173,Client 173,France,enterprise
+CL0174,Client 174,Germany,retail
+CL0175,Client 175,Germany,wholesale
+CL0176,Client 176,United Kingdom,enterprise
+CL0177,Client 177,Netherlands,retail
+CL0178,Client 178,United States,wholesale
+CL0179,Client 179,France,enterprise
+CL0180,Client 180,Germany,retail
+CL0181,Client 181,Germany,wholesale
+CL0182,Client 182,United Kingdom,enterprise
+CL0183,Client 183,Netherlands,retail
+CL0184,Client 184,United States,wholesale
+CL0185,Client 185,France,enterprise
+CL0186,Client 186,Germany,retail
+CL0187,Client 187,Germany,wholesale
+CL0188,Client 188,United Kingdom,enterprise
+CL0189,Client 189,Netherlands,retail
+CL0190,Client 190,United States,wholesale
+CL0191,Client 191,France,enterprise
+CL0192,Client 192,Germany,retail
+CL0193,Client 193,Germany,wholesale
+CL0194,Client 194,United Kingdom,enterprise
+CL0195,Client 195,Netherlands,retail
+CL0196,Client 196,United States,wholesale
+CL0197,Client 197,France,enterprise
+CL0198,Client 198,Germany,retail
+CL0199,Client 199,Germany,wholesale
+CL0200,Client 200,United Kingdom,enterprise
+CL0201,Client 201,Netherlands,retail
+CL0202,Client 202,United States,wholesale
+CL0203,Client 203,France,enterprise
+CL0204,Client 204,Germany,retail
+CL0205,Client 205,Germany,wholesale
+CL0206,Client 206,United Kingdom,enterprise
+CL0207,Client 207,Netherlands,retail
+CL0208,Client 208,United States,wholesale
+CL0209,Client 209,France,enterprise
+CL0210,Client 210,Germany,retail
+CL0211,Client 211,Germany,wholesale
+CL0212,Client 212,United Kingdom,enterprise
+CL0213,Client 213,Netherlands,retail
+CL0214,Client 214,United States,wholesale
+CL0215,Client 215,France,enterprise
+CL0216,Client 216,Germany,retail
+CL0217,Client 217,Germany,wholesale
+CL0218,Client 218,United Kingdom,enterprise
+CL0219,Client 219,Netherlands,retail
+CL0220,Client 220,United States,wholesale
+CL0221,Client 221,France,enterprise
+CL0222,Client 222,Germany,retail
+CL0223,Client 223,Germany,wholesale
+CL0224,Client 224,United Kingdom,enterprise
+CL0225,Client 225,Netherlands,retail
+CL0226,Client 226,United States,wholesale
+CL0227,Client 227,France,enterprise
+CL0228,Client 228,Germany,retail
+CL0229,Client 229,Germany,wholesale
+CL0230,Client 230,United Kingdom,enterprise
+CL0231,Client 231,Netherlands,retail
+CL0232,Client 232,United States,wholesale
+CL0233,Client 233,France,enterprise
+CL0234,Client 234,Germany,retail
+CL0235,Client 235,Germany,wholesale
+CL0236,Client 236,United Kingdom,enterprise
+CL0237,Client 237,Netherlands,retail
+CL0238,Client 238,United States,wholesale
+CL0239,Client 239,France,enterprise
+CL0240,Client 240,Germany,retail
+CL0241,Client 241,Germany,wholesale
+CL0242,Client 242,United Kingdom,enterprise
+CL0243,Client 243,Netherlands,retail
+CL0244,Client 244,United States,wholesale
+CL0245,Client 245,France,enterprise
+CL0246,Client 246,Germany,retail
+CL0247,Client 247,Germany,wholesale
+CL0248,Client 248,United Kingdom,enterprise
+CL0249,Client 249,Netherlands,retail
+CL0250,Client 250,United States,wholesale
+CL0251,Client 251,France,enterprise
+CL0252,Client 252,Germany,retail
+CL0253,Client 253,Germany,wholesale
+CL0254,Client 254,United Kingdom,enterprise
+CL0255,Client 255,Netherlands,retail
+CL0256,Client 256,United States,wholesale
+CL0257,Client 257,France,enterprise
+CL0258,Client 258,Germany,retail
+CL0259,Client 259,Germany,wholesale
+CL0260,Client 260,United Kingdom,enterprise
+CL0261,Client 261,Netherlands,retail
+CL0262,Client 262,United States,wholesale
+CL0263,Client 263,France,enterprise
+CL0264,Client 264,Germany,retail
+CL0265,Client 265,Germany,wholesale
+CL0266,Client 266,United Kingdom,enterprise
+CL0267,Client 267,Netherlands,retail
+CL0268,Client 268,United States,wholesale
+CL0269,Client 269,France,enterprise
+CL0270,Client 270,Germany,retail
+CL0271,Client 271,Germany,wholesale
+CL0272,Client 272,United Kingdom,enterprise
+CL0273,Client 273,Netherlands,retail
+CL0274,Client 274,United States,wholesale
+CL0275,Client 275,France,enterprise
+CL0276,Client 276,Germany,retail
+CL0277,Client 277,Germany,wholesale
+CL0278,Client 278,United Kingdom,enterprise
+CL0279,Client 279,Netherlands,retail
+CL0280,Client 280,United States,wholesale
+CL0281,Client 281,France,enterprise
+CL0282,Client 282,Germany,retail
+CL0283,Client 283,Germany,wholesale
+CL0284,Client 284,United Kingdom,enterprise
+CL0285,Client 285,Netherlands,retail
+CL0286,Client 286,United States,wholesale
+CL0287,Client 287,France,enterprise
+CL0288,Client 288,Germany,retail
+CL0289,Client 289,Germany,wholesale
+CL0290,Client 290,United Kingdom,enterprise
+CL0291,Client 291,Netherlands,retail
+CL0292,Client 292,United States,wholesale
+CL0293,Client 293,France,enterprise
+CL0294,Client 294,Germany,retail
+CL0295,Client 295,Germany,wholesale
+CL0296,Client 296,United Kingdom,enterprise
+CL0297,Client 297,Netherlands,retail
+CL0298,Client 298,United States,wholesale
+CL0299,Client 299,France,enterprise
+CL0300,Client 300,Germany,retail

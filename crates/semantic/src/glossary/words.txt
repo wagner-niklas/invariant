@@ -1,0 +1,690 @@
+# Abbreviations and German words in the names of tables and columns.
+#
+# <short>|<name>       clear enough to be used without asking
+# ?<short>|<name>      it often means this, but may be something else
+# =<short>             a word that stays as it is
+
+# --- offices and orders
+acct|account
+acc|account
+accts|accounts
+addr|address
+adr|address
+amt|amount
+ansp|contact person
+anspr|contact person
+anteil|share
+art|type
+auftr|order
+auftrag|order
+auftraege|orders
+bal|balance
+bank|bank
+bearb|processed by
+bel|document
+beleg|document
+belege|documents
+best|order
+bestand|stock
+bestellung|purchase order
+beteiligung|shareholding
+beteiligungen|shareholdings
+betr|amount
+betrag|amount
+bez|name
+bezeichnung|name
+bilanz|balance sheet
+bp|business partner
+br|branch
+bu|business unit
+buch|posting
+buchung|posting
+cat|category
+catg|category
+cc|cost center
+ccy|currency
+cd|code
+chg|change
+cntry|country
+cnt|count
+co|company
+comp|company
+contr|contract
+ctry|country
+cur|currency
+curr|currency
+cust|customer
+cre|created
+crt|created
+deb|debtor
+debitor|customer
+debitoren|customers
+dept|department
+desc|description
+descr|description
+dim|dimension
+dt|date
+dat|date
+datum|date
+doc|document
+eigentuemer|owner
+einh|unit
+einheit|unit
+einkauf|purchasing
+emp|employee
+erf|entered
+erl|revenue
+erloes|revenue
+erst|created
+exp|expected
+firma|company
+filiale|branch
+fk|foreign key
+flg|flag
+fy|fiscal year
+geb|birth
+gebdat|date of birth
+ges|company
+gesellschaft|company
+gesellschaften|companies
+gesellschafter|shareholder
+gewinn|profit
+grp|group
+gruppe|group
+gueltig|valid
+gult|valid
+hdr|header
+hist|history
+holding|holding
+hr|commercial register
+ic|intercompany
+inv|invoice
+jahr|year
+kap|capital
+kapital|capital
+kat|category
+kd|customer
+kdnr|customer number
+kennz|flag
+kfm|commercial
+konto|account
+konzern|group
+kons|consolidation
+kosten|costs
+kostenstelle|cost center
+kred|creditor
+kreditor|vendor
+kreditoren|vendors
+kst|cost center
+kto|account
+kunde|customer
+kunden|customers
+kz|flag
+land|country
+lang|language
+lief|supplier
+lieferant|supplier
+lieferanten|suppliers
+lkz|country code
+ln|line
+loc|location
+maint|maintenance
+mandant|client
+=material
+menge|quantity
+mitarb|employee
+mitarbeiter|employee
+monat|month
+mst|master
+mstr|master
+mutter|parent
+mwst|value added tax
+name|name
+nm|name
+netto|net
+brutto|gross
+nr|number
+no|number
+num|number
+opp|opportunity
+ord|order
+org|organisation
+ort|city
+pers|person
+personal|personnel
+plz|postal code
+po|purchase order
+pos|item
+preis|price
+prod|product
+produkt|product
+proj|project
+projekt|project
+prz|percent
+pct|percent
+perc|percent
+qty|quantity
+quot|quotation
+quote|ratio
+rab|discount
+re|invoice
+rechnung|invoice
+rechnungen|invoices
+ref|reference
+reg|region
+rev|revenue
+rg|invoice
+rgnr|invoice number
+seg|segment
+sitz|registered office
+so|sales order
+sparte|division
+spra|language
+sprache|language
+st|status
+stat|status
+status|status
+steuer|tax
+strasse|street
+str|street
+stueck|pieces
+stk|pieces
+summe|total
+suppl|supplier
+sup|supplier
+tel|telephone
+tochter|subsidiary
+tot|total
+txn|transaction
+typ|type
+umsatz|revenue
+ums|revenue
+unternehmen|company
+upd|updated
+usd|USD
+eur|EUR
+gbp|GBP
+chf|CHF
+ust|value added tax
+vat|VAT
+val|valid
+verk|sales
+verkauf|sales
+vend|vendor
+vertr|contract
+vertrag|contract
+vertraege|contracts
+von|from
+bis|to
+ab|from
+vorname|first name
+nachname|last name
+waehr|currency
+waehrung|currency
+whg|currency
+wert|value
+wrk|plant
+werk|plant
+werke|plants
+wo|work order
+wrh|warehouse
+whs|warehouse
+yr|year
+zahlung|payment
+zahl|payment
+zeit|time
+zust|responsible
+
+# --- plants, instruments and measurements
+abw|deviation
+alm|alarm
+anlage|plant unit
+anlagen|plant units
+analyse|analysis
+barg|bar (gauge)
+bara|bar (absolute)
+batch|batch
+betr_std|operating hours
+charge|batch
+chrg|batch
+degc|°C
+degf|°F
+dichte|density
+druck|pressure
+durchfl|flow
+durchfluss|flow
+em|emission
+equip|equipment
+eqp|equipment
+eq|equipment
+flw|flow
+freq|frequency
+fuellst|level
+gwmax|upper limit
+gwmin|lower limit
+hersteller|manufacturer
+inbetr|commissioning
+instr|instrument
+insp|inspection
+instandh|maintenance
+instandhaltung|maintenance
+komp|component
+labor|laboratory
+lab|laboratory
+leist|power
+leistung|power
+lvl|level
+max|maximum
+min|minimum
+avg|average
+messstelle|measuring point
+mess|measurement
+messung|measurement
+messungen|measurements
+messwert|measured value
+messw|measured value
+messwerte|measured values
+msr|instrumentation and control
+param|parameter
+pres|pressure
+press|pressure
+probe|sample
+proben|samples
+pruef|inspection
+pruefung|inspection
+qual|quality
+qualitaet|quality
+rezept|recipe
+schicht|shift
+soll|target
+ist|actual
+spec|specification
+stoer|fault
+stoerung|fault
+stillst|downtime
+stillstand|downtime
+temp|temperature
+ts|timestamp
+uom|unit of measure
+verbr|consumption
+verbrauch|consumption
+vib|vibration
+vol|volume
+wartung|maintenance
+zulauf|feed
+ablauf|outlet
+rpm|revolutions per minute
+kwh|kWh
+mwh|MWh
+co2|CO2
+nox|NOx
+cas|CAS number
+sds|safety data sheet
+msds|safety data sheet
+sdb|safety data sheet
+hs|customs tariff
+un|UN number
+reach|REACH
+
+# --- instruments by their letters (ISA 5.1)
+tic|temperature controller
+tir|temperature recorder
+fic|flow controller
+fir|flow recorder
+pic|pressure controller
+pir|pressure recorder
+lic|level controller
+lir|level recorder
+
+# --- the names of data platforms
+stg|staging
+raw|raw
+fct|facts
+fact|facts
+vw|view
+tbl|table
+tmp|temporary
+bkp|backup
+arch|archive
+agg|aggregated
+cfg|configuration
+src|source
+sap|SAP
+sys|system
+dwh|data warehouse
+etl|load
+lst|last
+frst|first
+prev|previous
+nxt|next
+ext|external
+int|internal
+intl|international
+usr|user
+mgr|manager
+mgmt|management
+ind|indicator
+seq|sequence
+lat|latitude
+lon|longitude
+lng|longitude
+info|information
+req|request
+resp|response
+diff|difference
+est|estimated
+est_dt|estimated date
+act|actual
+plan|planned
+bdg|budget
+fc|forecast
+kpi|KPI
+ebit|EBIT
+ebitda|EBITDA
+roce|ROCE
+capex|CAPEX
+opex|OPEX
+sku|SKU
+ean|EAN
+gtin|GTIN
+duns|DUNS number
+lei|LEI
+iban|IBAN
+bic|BIC
+url|URL
+gln|GLN
+crm|CRM
+erp|ERP
+
+# --- what often means this in a plant or an office
+?anl|plant unit
+?tag|measuring point
+?gw|limit
+?mw|measured value
+?ek|purchasing
+?vk|sales
+?fa|company
+?mat|material
+sn|serial number
+
+# --- words that are clear
+=id
+=key
+=account
+=accounts
+=active
+=address
+=age
+=amount
+=approved
+=balance
+=category
+=channel
+=city
+=class
+=close
+=code
+=color
+=comment
+=company
+=contact
+=contacts
+=contract
+=cost
+=count
+=country
+=created
+=currency
+=customer
+=customers
+=date
+=day
+=delivery
+=department
+=description
+=discount
+=document
+=email
+=employee
+=employees
+=end
+=event
+=first
+=from
+=group
+=industry
+=invoice
+=item
+=items
+=last
+=level
+=line
+=location
+=manager
+=method
+=mode
+=month
+=net
+=notes
+=number
+=open
+=opportunities
+=order
+=orders
+=owner
+=parent
+=payment
+=period
+=phone
+=plant
+=policy
+=price
+=priority
+=product
+=products
+=project
+=quantity
+=quarter
+=rate
+=reason
+=region
+=result
+=revenue
+=risk
+=role
+=sales
+=score
+=segment
+=share
+=size
+=source
+=stage
+=start
+=state
+=status
+=stock
+=street
+=supplier
+=suppliers
+=target
+=tax
+=text
+=time
+=title
+=to
+=total
+=type
+=unit
+=updated
+=user
+=users
+=value
+=vendor
+=version
+=volume
+=week
+=weight
+=year
+=zip
+=in
+=by
+=of
+=is
+=has
+=on
+=per
+=and
+
+# --- short words, and short forms of other trades
+=hub
+=way
+=job
+=bin
+=box
+=lot
+=row
+=car
+=bus
+=van
+=sea
+=air
+=ice
+=oil
+=gas
+=ore
+=fee
+=pay
+=due
+=bid
+=new
+=old
+=top
+=low
+=hot
+=dry
+=wet
+=red
+=run
+=set
+=sum
+=pet
+=men
+=boy
+=law
+=aim
+=arm
+=ask
+=bed
+=big
+=bag
+=cap
+=cup
+=cut
+=ear
+=eye
+=fan
+=fit
+=fix
+=fly
+=fun
+=gap
+=gun
+=hat
+=hit
+=joy
+=kit
+=lap
+=leg
+=lid
+=lip
+=map
+=mix
+=mud
+=nut
+=pan
+=pen
+=pin
+=pit
+=pot
+=rat
+=ray
+=rib
+=rod
+=rug
+=saw
+=sky
+=son
+=spy
+=sun
+=tap
+=tea
+=tip
+=toe
+=toy
+=tub
+=war
+=web
+=win
+=yes
+=zone
+=crew
+=dock
+=gate
+=lane
+=load
+=ship
+=shift
+=stop
+=tour
+=trip
+=yard
+=claim
+=crate
+=grade
+=grant
+=phase
+=slot
+=truck
+=wheel
+veh|vehicle
+arr|arrival
+?dep|departure
+drv|driver
+?trk|truck
+shpmt|shipment
+?shp|shipment
+consgn|consignee
+?cont|container
+?cntr|container
+dlvry|delivery
+dlv|delivery
+?pck|package
+pkg|package
+rte|route
+sched|schedule
+?tm|time
+?wh|warehouse
+whse|warehouse
+?vch|voucher
+vchr|voucher
+ledg|ledger
+fsc|fiscal
+?pst|posting
+lin|line
+smpl|sample
+meas|measurement
+empl|employee
+?pat|patient
+?pol|policy
+prem|premium
+clm|claim
+?ins|insurance
+mfr|manufacturer
+mfg|manufacturing
+rcpt|receipt
+pymt|payment
+pmt|payment
+chk|check
+bldg|building
+flr|floor
+?rm|room

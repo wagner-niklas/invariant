@@ -1,0 +1,57 @@
+# The databases of this test, reachable from this computer only. Nothing is kept: `down` and `up`
+# give the data as it was. The files in .data are downloaded by start.sh.
+name: invariant-test-airports
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_PASSWORD: demo-admin
+    ports: ["127.0.0.1:5433:5432"]
+    volumes:
+      - ./.data:/data:ro
+      - ./databases/airports.sql:/docker-entrypoint-initdb.d/airports.sql:ro
+    healthcheck:
+      # Over TCP: while the data is loaded, the server only answers on its socket.
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U demo -d airports"]
+      interval: 1s
+      timeout: 3s
+      retries: 120
+
+  mysql:
+    image: mysql:8.4
+    # Empty lets it load from the folder below. Naming the folder would make it want to own it.
+    command: ["--secure-file-priv=", "--innodb-flush-log-at-trx-commit=0"]
+    environment:
+      MYSQL_ROOT_PASSWORD: demo-admin
+    ports: ["127.0.0.1:3307:3306"]
+    volumes:
+      - ./.data:/data:ro
+      - ./databases/flights.sql:/docker-entrypoint-initdb.d/flights.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mysql -h 127.0.0.1 -udemo -pdemo -e 'SELECT 1' flights"]
+      interval: 1s
+      timeout: 3s
+      retries: 120
+
+  sqlserver:
+    # There is no image for ARM. Docker Desktop runs this one on Apple silicon too.
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    platform: linux/amd64
+    environment:
+      # Whoever starts it accepts https://go.microsoft.com/fwlink/?linkid=857698; start.sh wants to be told.
+      ACCEPT_EULA: ${ACCEPT_EULA:-N}
+      MSSQL_PID: Developer
+      MSSQL_SA_PASSWORD: Demo-admin-1
+      MSSQL_MEMORY_LIMIT_MB: 1536
+    # Translated for Apple silicon it can crash now and then. It keeps its data and is back in seconds.
+    restart: on-failure
+    ports: ["127.0.0.1:1434:1433"]
+    volumes:
+      - ./.data:/data:ro
+      - ./databases/safety.sql:/safety.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -C -S 127.0.0.1 -U sa -P Demo-admin-1 -Q 'SELECT 1' -b"]
+      interval: 1s
+      timeout: 5s
+      retries: 180

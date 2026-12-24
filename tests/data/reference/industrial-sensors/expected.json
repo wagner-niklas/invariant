@@ -1,0 +1,28 @@
+{
+ "about": "Measurements and maintenance visits of 24 sensors. No table lists the sensors and none has a name.",
+ "systems": [
+  "plant",
+  "maintenance"
+ ],
+ "relationships": [],
+ "types": [
+  {
+   "title": "Sensor",
+   "identifiers": [
+    "plant.measurements.sensor_id",
+    "maintenance.visits.sensor"
+   ],
+   "entities": 24
+  }
+ ],
+ "questions": [
+  {
+   "sql": "SELECT count(DISTINCT LABEL(v.sensor)) AS n FROM maintenance.files.visits v JOIN plant.files.measurements m ON ENTITY(v.sensor) = ENTITY(m.sensor_id)",
+   "rows": [
+    [
+     20
+    ]
+   ]
+  }
+ ]
+}

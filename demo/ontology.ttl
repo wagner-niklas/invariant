@@ -1,0 +1,114 @@
+# The words of the solar demo: classes, terms, and the codes that its sources use.
+# OWL and SKOS, nothing of it is special to Invariant or to the tables of the demo.
+@prefix : <https://demo.example/solar#> .
+@prefix code: <https://demo.example/solar/code/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+
+<https://demo.example/solar> a owl:Ontology ;
+  dct:title "Solar systems"@en ;
+  dct:description "The vocabulary of solar modules, inverters and the systems that are sold with them."@en .
+
+# ---- classes
+
+:SolarModule a owl:Class ; rdfs:label "Solar module"@en, "Solarmodul"@de ; skos:altLabel "Module"@en, "PV module"@en, "Solar panel"@en ;
+  rdfs:comment "A panel of cells that turn light into direct current."@en .
+:Inverter a owl:Class ; rdfs:label "Inverter"@en, "Wechselrichter"@de ;
+  rdfs:comment "Turns the direct current of modules into alternating current."@en .
+:Installer a owl:Class ; rdfs:label "Installer"@en, "Installationsbetrieb"@de ; rdfs:comment "A company that sells and builds solar systems."@en .
+:SolarSystem a owl:Class ; rdfs:label "Solar system"@en, "Solaranlage"@de ; skos:altLabel "System"@en, "PV system"@en ; rdfs:comment "Modules and inverters that were sold and built together."@en .
+:Register a owl:Class ; rdfs:label "Register"@en, "Register"@de ; rdfs:comment "Where a device keeps a value that others can read over Modbus."@en .
+
+:hasModule a owl:ObjectProperty ; rdfs:label "has module"@en ; rdfs:domain :SolarSystem ; rdfs:range :SolarModule .
+:hasInverter a owl:ObjectProperty ; rdfs:label "has inverter"@en ; rdfs:domain :SolarSystem ; rdfs:range :Inverter .
+:installedBy a owl:ObjectProperty ; rdfs:label "installed by"@en ; rdfs:domain :SolarSystem ; rdfs:range :Installer .
+
+# ---- terms
+
+:terms a skos:ConceptScheme ; dct:title "Terms of solar systems"@en .
+:OpenCircuitVoltage a skos:Concept ; skos:inScheme :terms ; skos:prefLabel "Open-circuit voltage"@en, "Leerlaufspannung"@de ; skos:altLabel "Voc"@en ;
+  skos:definition "The voltage of a module that nothing is connected to. It is the highest it has, and it rises when it is cold."@en .
+:ShortCircuitCurrent a skos:Concept ; skos:inScheme :terms ; skos:prefLabel "Short-circuit current"@en, "Kurzschlussstrom"@de ; skos:altLabel "Isc"@en ;
+  skos:definition "The current of a module whose two poles are connected. It is the highest it has."@en .
+:String a skos:Concept ; skos:inScheme :terms ; skos:prefLabel "String"@en, "Strang"@de ;
+  skos:definition "Modules in series. Their voltages add up, and the sum must stay below the maximum DC voltage of the inverter."@en .
+:MppTracking a skos:Concept ; skos:inScheme :terms ; skos:prefLabel "Maximum power point tracking"@en ; skos:altLabel "MPPT"@en ;
+  skos:definition "An inverter looks for the voltage at which the modules give the most power. It can only do so between two voltages."@en .
+:ThirdPartyOwned a skos:Concept ; skos:inScheme :terms ; skos:prefLabel "Third-party owned"@en ; skos:altLabel "TPO"@en ;
+  skos:definition "Somebody else owns the system on the roof, and the customer pays for its use or its electricity."@en .
+
+# ---- codes
+
+code:segments a skos:ConceptScheme ; dct:title "Customer segments"@en .
+code:segment-res a skos:Concept ; skos:inScheme code:segments ; skos:notation "RES" ; skos:prefLabel "residential"@en, "Privatkunde"@de ; skos:definition "A home. Some data providers count apartment buildings too."@en .
+code:segment-non-res a skos:Concept ; skos:inScheme code:segments ; skos:notation "NON-RES" ; skos:prefLabel "non-residential"@en ; skos:definition "Anything but a home, where the provider does not say what."@en .
+code:segment-com a skos:Concept ; skos:inScheme code:segments ; skos:notation "COM" ; skos:prefLabel "commercial"@en, "Gewerbe"@de ; skos:definition "A business."@en .
+code:segment-gov a skos:Concept ; skos:inScheme code:segments ; skos:notation "GOV" ; skos:prefLabel "government"@en, "Behörde"@de ; skos:definition "A public body."@en .
+code:segment-school a skos:Concept ; skos:inScheme code:segments ; skos:notation "SCHOOL" ; skos:prefLabel "school"@en, "Schule"@de ; skos:definition "A school or university."@en .
+code:segment-non-profit a skos:Concept ; skos:inScheme code:segments ; skos:notation "NON-PROFIT" ; skos:prefLabel "non-profit"@en, "gemeinnützig"@de ; skos:definition "An organisation that does not work for profit."@en .
+code:segment-none a skos:Concept ; skos:inScheme code:segments ; skos:notation "-1" ; skos:prefLabel "segment not reported"@en, "Segment nicht gemeldet"@de .
+
+code:cells a skos:ConceptScheme ; dct:title "Cell technologies"@en .
+code:cell-mono a skos:Concept ; skos:inScheme code:cells ; skos:notation "Mono-c-Si" ; skos:prefLabel "monocrystalline silicon"@en, "monokristallines Silizium"@de .
+code:cell-multi a skos:Concept ; skos:inScheme code:cells ; skos:notation "Multi-c-Si" ; skos:prefLabel "multicrystalline silicon"@en, "multikristallines Silizium"@de .
+code:cell-thin a skos:Concept ; skos:inScheme code:cells ; skos:notation "Thin Film" ; skos:prefLabel "thin film"@en, "Dünnschicht"@de .
+code:cell-cdte a skos:Concept ; skos:inScheme code:cells ; skos:notation "CdTe" ; skos:prefLabel "cadmium telluride"@en, "Cadmiumtellurid"@de .
+code:cell-cigs a skos:Concept ; skos:inScheme code:cells ; skos:notation "CIGS" ; skos:prefLabel "copper indium gallium selenide"@en, "Kupfer-Indium-Gallium-Diselenid"@de .
+code:cell-asi a skos:Concept ; skos:inScheme code:cells ; skos:notation "a-Si" ; skos:prefLabel "amorphous silicon"@en, "amorphes Silizium"@de .
+code:cell-asi-nc a skos:Concept ; skos:inScheme code:cells ; skos:notation "a-Si/nc" ; skos:prefLabel "amorphous and nanocrystalline silicon"@en, "amorphes und nanokristallines Silizium"@de .
+code:cell-none a skos:Concept ; skos:inScheme code:cells ; skos:notation "-1" ; skos:prefLabel "cell technology not reported"@en, "Zelltechnik nicht gemeldet"@de .
+
+code:states a skos:ConceptScheme ; dct:title "States of the USA"@en .
+code:state-al a skos:Concept ; skos:inScheme code:states ; skos:notation "AL" ; skos:prefLabel "Alabama"@en .
+code:state-ak a skos:Concept ; skos:inScheme code:states ; skos:notation "AK" ; skos:prefLabel "Alaska"@en .
+code:state-az a skos:Concept ; skos:inScheme code:states ; skos:notation "AZ" ; skos:prefLabel "Arizona"@en .
+code:state-ar a skos:Concept ; skos:inScheme code:states ; skos:notation "AR" ; skos:prefLabel "Arkansas"@en .
+code:state-ca a skos:Concept ; skos:inScheme code:states ; skos:notation "CA" ; skos:prefLabel "California"@en .
+code:state-co a skos:Concept ; skos:inScheme code:states ; skos:notation "CO" ; skos:prefLabel "Colorado"@en .
+code:state-ct a skos:Concept ; skos:inScheme code:states ; skos:notation "CT" ; skos:prefLabel "Connecticut"@en .
+code:state-de a skos:Concept ; skos:inScheme code:states ; skos:notation "DE" ; skos:prefLabel "Delaware"@en .
+code:state-dc a skos:Concept ; skos:inScheme code:states ; skos:notation "DC" ; skos:prefLabel "District of Columbia"@en .
+code:state-fl a skos:Concept ; skos:inScheme code:states ; skos:notation "FL" ; skos:prefLabel "Florida"@en .
+code:state-ga a skos:Concept ; skos:inScheme code:states ; skos:notation "GA" ; skos:prefLabel "Georgia"@en .
+code:state-hi a skos:Concept ; skos:inScheme code:states ; skos:notation "HI" ; skos:prefLabel "Hawaii"@en .
+code:state-id a skos:Concept ; skos:inScheme code:states ; skos:notation "ID" ; skos:prefLabel "Idaho"@en .
+code:state-il a skos:Concept ; skos:inScheme code:states ; skos:notation "IL" ; skos:prefLabel "Illinois"@en .
+code:state-in a skos:Concept ; skos:inScheme code:states ; skos:notation "IN" ; skos:prefLabel "Indiana"@en .
+code:state-ia a skos:Concept ; skos:inScheme code:states ; skos:notation "IA" ; skos:prefLabel "Iowa"@en .
+code:state-ks a skos:Concept ; skos:inScheme code:states ; skos:notation "KS" ; skos:prefLabel "Kansas"@en .
+code:state-ky a skos:Concept ; skos:inScheme code:states ; skos:notation "KY" ; skos:prefLabel "Kentucky"@en .
+code:state-la a skos:Concept ; skos:inScheme code:states ; skos:notation "LA" ; skos:prefLabel "Louisiana"@en .
+code:state-me a skos:Concept ; skos:inScheme code:states ; skos:notation "ME" ; skos:prefLabel "Maine"@en .
+code:state-md a skos:Concept ; skos:inScheme code:states ; skos:notation "MD" ; skos:prefLabel "Maryland"@en .
+code:state-ma a skos:Concept ; skos:inScheme code:states ; skos:notation "MA" ; skos:prefLabel "Massachusetts"@en .
+code:state-mi a skos:Concept ; skos:inScheme code:states ; skos:notation "MI" ; skos:prefLabel "Michigan"@en .
+code:state-mn a skos:Concept ; skos:inScheme code:states ; skos:notation "MN" ; skos:prefLabel "Minnesota"@en .
+code:state-ms a skos:Concept ; skos:inScheme code:states ; skos:notation "MS" ; skos:prefLabel "Mississippi"@en .
+code:state-mo a skos:Concept ; skos:inScheme code:states ; skos:notation "MO" ; skos:prefLabel "Missouri"@en .
+code:state-mt a skos:Concept ; skos:inScheme code:states ; skos:notation "MT" ; skos:prefLabel "Montana"@en .
+code:state-ne a skos:Concept ; skos:inScheme code:states ; skos:notation "NE" ; skos:prefLabel "Nebraska"@en .
+code:state-nv a skos:Concept ; skos:inScheme code:states ; skos:notation "NV" ; skos:prefLabel "Nevada"@en .
+code:state-nh a skos:Concept ; skos:inScheme code:states ; skos:notation "NH" ; skos:prefLabel "New Hampshire"@en .
+code:state-nj a skos:Concept ; skos:inScheme code:states ; skos:notation "NJ" ; skos:prefLabel "New Jersey"@en .
+code:state-nm a skos:Concept ; skos:inScheme code:states ; skos:notation "NM" ; skos:prefLabel "New Mexico"@en .
+code:state-ny a skos:Concept ; skos:inScheme code:states ; skos:notation "NY" ; skos:prefLabel "New York"@en .
+code:state-nc a skos:Concept ; skos:inScheme code:states ; skos:notation "NC" ; skos:prefLabel "North Carolina"@en .
+code:state-nd a skos:Concept ; skos:inScheme code:states ; skos:notation "ND" ; skos:prefLabel "North Dakota"@en .
+code:state-oh a skos:Concept ; skos:inScheme code:states ; skos:notation "OH" ; skos:prefLabel "Ohio"@en .
+code:state-ok a skos:Concept ; skos:inScheme code:states ; skos:notation "OK" ; skos:prefLabel "Oklahoma"@en .
+code:state-or a skos:Concept ; skos:inScheme code:states ; skos:notation "OR" ; skos:prefLabel "Oregon"@en .
+code:state-pa a skos:Concept ; skos:inScheme code:states ; skos:notation "PA" ; skos:prefLabel "Pennsylvania"@en .
+code:state-ri a skos:Concept ; skos:inScheme code:states ; skos:notation "RI" ; skos:prefLabel "Rhode Island"@en .
+code:state-sc a skos:Concept ; skos:inScheme code:states ; skos:notation "SC" ; skos:prefLabel "South Carolina"@en .
+code:state-sd a skos:Concept ; skos:inScheme code:states ; skos:notation "SD" ; skos:prefLabel "South Dakota"@en .
+code:state-tn a skos:Concept ; skos:inScheme code:states ; skos:notation "TN" ; skos:prefLabel "Tennessee"@en .
+code:state-tx a skos:Concept ; skos:inScheme code:states ; skos:notation "TX" ; skos:prefLabel "Texas"@en .
+code:state-ut a skos:Concept ; skos:inScheme code:states ; skos:notation "UT" ; skos:prefLabel "Utah"@en .
+code:state-vt a skos:Concept ; skos:inScheme code:states ; skos:notation "VT" ; skos:prefLabel "Vermont"@en .
+code:state-va a skos:Concept ; skos:inScheme code:states ; skos:notation "VA" ; skos:prefLabel "Virginia"@en .
+code:state-wa a skos:Concept ; skos:inScheme code:states ; skos:notation "WA" ; skos:prefLabel "Washington"@en .
+code:state-wv a skos:Concept ; skos:inScheme code:states ; skos:notation "WV" ; skos:prefLabel "West Virginia"@en .
+code:state-wi a skos:Concept ; skos:inScheme code:states ; skos:notation "WI" ; skos:prefLabel "Wisconsin"@en .
+code:state-wy a skos:Concept ; skos:inScheme code:states ; skos:notation "WY" ; skos:prefLabel "Wyoming"@en .

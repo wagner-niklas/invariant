@@ -1,0 +1,23 @@
+[package]
+name = "invariant-core"
+description = "IRIs, vocabulary names and small shared types"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+spargebra = "0.4.9"
+oxigraph.workspace = true
+serde.workspace = true
+schemars = "1"
+chrono.workspace = true
+sha2.workspace = true
+hex.workspace = true
+unicode-normalization.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true
+
+[lints]
+workspace = true

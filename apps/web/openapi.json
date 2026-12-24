@@ -1,0 +1,8174 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Invariant",
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/api/accounts": {
+      "get": {
+        "operationId": "accounts_list",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "accounts_invite",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Invite"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/accounts/{id}": {
+      "put": {
+        "operationId": "accounts_set_rights",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Rights"
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "operationId": "accounts_remove",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/accounts/{id}/link": {
+      "post": {
+        "operationId": "accounts_renew_link",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/activity": {
+      "get": {
+        "operationId": "api_activity",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/aliases": {
+      "post": {
+        "operationId": "api_propose_alias",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AliasReq"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/archive": {
+      "get": {
+        "operationId": "api_archive",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/ask": {
+      "post": {
+        "operationId": "pages_api_ask",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Question"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/asset-page": {
+      "get": {
+        "operationId": "pages_api_asset_page",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "iri",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "post": {
+        "operationId": "pages_api_propose_asset_page",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AssetSpec"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/audit": {
+      "get": {
+        "operationId": "api_audit",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth": {
+      "get": {
+        "operationId": "accounts_ways",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/change-password": {
+      "post": {
+        "operationId": "accounts_change_password",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChangePassword"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/events": {
+      "get": {
+        "operationId": "accounts_events",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/link": {
+      "post": {
+        "operationId": "accounts_look_at_link",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UseLink"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/oidc": {
+      "get": {
+        "operationId": "oidc_start",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/auth/oidc/callback": {
+      "get": {
+        "operationId": "oidc_callback",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "parameters": [
+          {
+            "name": "code",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": ""
+            }
+          },
+          {
+            "name": "state",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": ""
+            }
+          }
+        ]
+      }
+    },
+    "/api/auth/password": {
+      "post": {
+        "operationId": "accounts_choose_password",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UseLink"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/sign-in": {
+      "post": {
+        "operationId": "accounts_sign_in",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SignIn"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/sign-out": {
+      "post": {
+        "operationId": "accounts_sign_out",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/auth/sign-up": {
+      "post": {
+        "operationId": "accounts_sign_up",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SignUp"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/columns": {
+      "get": {
+        "operationId": "pages_api_columns",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "source",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "default": null
+            }
+          },
+          {
+            "name": "table",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "default": null
+            }
+          },
+          {
+            "name": "iri",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "default": null
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Part of `source.schema.table.column`.",
+              "default": ""
+            }
+          },
+          {
+            "name": "matched",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "description": "Only columns that are read with a dictionary, or could be: suggested or waiting for review.",
+              "default": false
+            }
+          },
+          {
+            "name": "suggested",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "description": "Only columns for which a dictionary is suggested.",
+              "default": false
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "format": "uint",
+              "minimum": 0,
+              "default": null
+            }
+          }
+        ]
+      }
+    },
+    "/api/columns/matching": {
+      "post": {
+        "operationId": "pages_api_set_matching",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MatchingReq"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/columns/properties": {
+      "get": {
+        "operationId": "discovery_api_column_properties",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "table",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/columns/property": {
+      "post": {
+        "operationId": "discovery_api_assign_column",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Assign"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/columns/values": {
+      "get": {
+        "operationId": "pages_api_column_values",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "iri",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "post": {
+        "operationId": "pages_api_set_value_meaning",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MeaningReq"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/conformance": {
+      "get": {
+        "operationId": "api_conformance",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/data": {
+      "get": {
+        "operationId": "api_data_catalog",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/data/sources/{id}/selection": {
+      "put": {
+        "operationId": "api_select_tables",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TableSelection"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/discover": {
+      "get": {
+        "operationId": "discovery_api_first_page",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/discovery": {
+      "get": {
+        "operationId": "discovery_api_steps",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "discovery_api_build",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Build"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/documents": {
+      "get": {
+        "operationId": "pages_api_documents",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "pages_api_upload",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "name",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "domain",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": ""
+            }
+          }
+        ]
+      }
+    },
+    "/api/documents/{id}": {
+      "delete": {
+        "operationId": "pages_api_remove_document",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/documents/{id}/file": {
+      "get": {
+        "operationId": "pages_api_document_file",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/documents/{id}/text": {
+      "get": {
+        "operationId": "pages_api_document_text",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/domains": {
+      "get": {
+        "operationId": "pages_api_domains",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "pages_api_create_domain",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DomainReq"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/domains/{slug}": {
+      "put": {
+        "operationId": "pages_api_update_domain",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DomainReq"
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "operationId": "pages_api_delete_domain",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/domains/{slug}/items": {
+      "post": {
+        "operationId": "pages_api_assign",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AssignReq"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/edit": {
+      "get": {
+        "operationId": "pages_api_edit_details",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "iri",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "post": {
+        "operationId": "pages_api_propose_edit",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EditSpec"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/edit/delete": {
+      "post": {
+        "operationId": "pages_api_propose_removal",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Removal"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/entities": {
+      "get": {
+        "operationId": "discovery_api_entities",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": ""
+            }
+          },
+          {
+            "name": "list",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "The list of a type.",
+              "default": null
+            }
+          },
+          {
+            "name": "source",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "default": null
+            }
+          },
+          {
+            "name": "read",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "`entity` or `dictionary`, or empty for both.",
+              "default": ""
+            }
+          },
+          {
+            "name": "state",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "`linked`, `ambiguous`, `unmatched`, `absent` for those that no column names, or empty for all.",
+              "default": ""
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": ""
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "uint",
+              "minimum": 0,
+              "default": 0
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "format": "uint",
+              "minimum": 0,
+              "default": null
+            }
+          }
+        ]
+      }
+    },
+    "/api/entities/same": {
+      "post": {
+        "operationId": "discovery_api_same",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Same2"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/entity": {
+      "get": {
+        "operationId": "discovery_api_entity",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "iri",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/entity-sets": {
+      "get": {
+        "operationId": "pages_api_entity_sets",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/entity-sets/members": {
+      "get": {
+        "operationId": "pages_api_members",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "iri",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": ""
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "format": "uint",
+              "minimum": 0
+            }
+          }
+        ]
+      }
+    },
+    "/api/entity-types": {
+      "get": {
+        "operationId": "discovery_api_types",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "discovery_api_create",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/New"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/entity-types/find": {
+      "post": {
+        "operationId": "discovery_api_find",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Find"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/entity-types/{slug}": {
+      "get": {
+        "operationId": "discovery_api_one",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "put": {
+        "operationId": "discovery_api_choose",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Choice"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/entity-types/{slug}/decide": {
+      "post": {
+        "operationId": "discovery_api_decide",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Decide2"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/entity-types/{slug}/groups": {
+      "get": {
+        "operationId": "discovery_api_groups",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": ""
+            }
+          },
+          {
+            "name": "several",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "description": "Only those with more than one record.",
+              "default": false
+            }
+          },
+          {
+            "name": "why",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "uint",
+              "minimum": 0,
+              "default": 0
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "uint",
+              "minimum": 0,
+              "default": 50
+            }
+          }
+        ]
+      }
+    },
+    "/api/entity-types/{slug}/meanings": {
+      "get": {
+        "operationId": "discovery_api_meanings",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "post": {
+        "operationId": "discovery_api_find_meanings",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Seek"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/entity-types/{slug}/meanings/choose": {
+      "post": {
+        "operationId": "discovery_api_choose_meanings",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Same"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/entity-types/{slug}/properties": {
+      "get": {
+        "operationId": "discovery_api_properties",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "post": {
+        "operationId": "discovery_api_define",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Define"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/entity-types/{slug}/properties/decline": {
+      "post": {
+        "operationId": "discovery_api_decline_property",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OfColumn"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/entity-types/{slug}/properties/remove": {
+      "post": {
+        "operationId": "discovery_api_remove_property",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OfColumn"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/entity-types/{slug}/propose": {
+      "post": {
+        "operationId": "discovery_api_propose",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/entity-types/{slug}/questions": {
+      "get": {
+        "operationId": "discovery_api_questions",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": ""
+            }
+          },
+          {
+            "name": "several",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "description": "Only those with more than one record.",
+              "default": false
+            }
+          },
+          {
+            "name": "why",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "uint",
+              "minimum": 0,
+              "default": 0
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "uint",
+              "minimum": 0,
+              "default": 50
+            }
+          }
+        ]
+      }
+    },
+    "/api/entity-types/{slug}/ways": {
+      "post": {
+        "operationId": "discovery_api_ways",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Columns"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/entity/count": {
+      "get": {
+        "operationId": "discovery_api_count",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "iri",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "of",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "pay",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "description": "The reader said yes to what it costs.",
+              "default": false
+            }
+          }
+        ]
+      }
+    },
+    "/api/entity/history": {
+      "get": {
+        "operationId": "discovery_api_history",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "iri",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "before",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "format": "uint64",
+              "minimum": 0
+            }
+          }
+        ]
+      }
+    },
+    "/api/entity/related": {
+      "get": {
+        "operationId": "discovery_api_related",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "iri",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "property",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "incoming",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false
+            }
+          },
+          {
+            "name": "list",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": ""
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "uint",
+              "minimum": 0,
+              "default": 0
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "uint",
+              "minimum": 0,
+              "default": 50
+            }
+          }
+        ]
+      }
+    },
+    "/api/entity/rows": {
+      "get": {
+        "operationId": "discovery_api_rows",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "iri",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "column",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/entity/way": {
+      "get": {
+        "operationId": "discovery_api_way",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "from",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/events": {
+      "get": {
+        "operationId": "api_events",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/export": {
+      "post": {
+        "operationId": "api_export_run",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ExportRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/export/plan": {
+      "post": {
+        "operationId": "api_export_plan",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ExportRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/extract": {
+      "post": {
+        "operationId": "api_extract",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/extraction": {
+      "get": {
+        "operationId": "discovery_api_extraction",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "source",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "default": null
+            }
+          },
+          {
+            "name": "table",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "default": null
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": ""
+            }
+          },
+          {
+            "name": "show",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "`on`, `suggested`, `nothing`, or empty for all.",
+              "default": ""
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "uint",
+              "minimum": 0,
+              "default": 0
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "format": "uint",
+              "minimum": 0,
+              "default": null
+            }
+          }
+        ]
+      },
+      "post": {
+        "operationId": "discovery_api_extract",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Extracting"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/find": {
+      "get": {
+        "operationId": "pages_api_find",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "format": "uint",
+              "minimum": 0
+            }
+          }
+        ]
+      }
+    },
+    "/api/glossary": {
+      "get": {
+        "operationId": "pages_api_glossary",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "source",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        ]
+      },
+      "post": {
+        "operationId": "pages_api_write_glossary",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Entries"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/graph": {
+      "get": {
+        "operationId": "api_graph",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "domain",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "focus",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "detail",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/Detail"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "`everything`, `tables` or `domains`; left out, as much as can be read at once."
+            }
+          },
+          {
+            "name": "open",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "The IRIs of nodes that are opened, with a space between them: each is drawn with what is\nbehind it. One that is there twice gives twice as much."
+            }
+          }
+        ]
+      }
+    },
+    "/api/graph/knowledge": {
+      "get": {
+        "operationId": "discovery_api_knowledge_graph",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/import": {
+      "post": {
+        "operationId": "api_import",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/knowledge/links": {
+      "get": {
+        "operationId": "discovery_api_links",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "list",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "provider",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": ""
+            }
+          }
+        ]
+      },
+      "post": {
+        "operationId": "discovery_api_find_links",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LinkSearch"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/knowledge/links/accept": {
+      "post": {
+        "operationId": "discovery_api_accept_links",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "publish",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Accept2"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/knowledge/providers": {
+      "get": {
+        "operationId": "discovery_api_providers",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/layers": {
+      "get": {
+        "operationId": "api_layers",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/llm/ask": {
+      "post": {
+        "operationId": "pages_api_llm_ask",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LlmAsk"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/llm/disclosures": {
+      "get": {
+        "operationId": "api_llm_disclosures",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "api_llm_prepare",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PrepareReq"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/llm/disclosures/{id}/approve": {
+      "post": {
+        "operationId": "api_llm_approve",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/llm/disclosures/{id}/deny": {
+      "post": {
+        "operationId": "api_llm_deny",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/llm/draft": {
+      "post": {
+        "operationId": "pages_api_llm_draft",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LlmDraft"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/llm/providers": {
+      "get": {
+        "operationId": "api_llm_providers",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/llm/providers/{kind}": {
+      "put": {
+        "operationId": "api_llm_configure",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "kind",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LlmConfigReq"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/llm/providers/{kind}/default": {
+      "post": {
+        "operationId": "api_llm_default",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "kind",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/llm/providers/{kind}/models": {
+      "post": {
+        "operationId": "api_llm_models",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "kind",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LlmModelsReq"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/llm/query": {
+      "post": {
+        "operationId": "pages_api_llm_query",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LlmQuery"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/maintain": {
+      "post": {
+        "operationId": "api_maintain",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/me": {
+      "get": {
+        "operationId": "api_me",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/metrics": {
+      "get": {
+        "operationId": "pages_api_metrics",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "pages_api_propose_metric",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MetricSpec"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/metrics/preview": {
+      "post": {
+        "operationId": "pages_api_preview_metric",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MetricSql"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/metrics/retire": {
+      "post": {
+        "operationId": "pages_api_retire_metric",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Name"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/names": {
+      "get": {
+        "operationId": "pages_api_names",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "source",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "table",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "The IRI of a table."
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": ""
+            }
+          },
+          {
+            "name": "show",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "`clear`, `suggested`, `unclear`, `protected`; or all.",
+              "default": ""
+            }
+          },
+          {
+            "name": "short",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Columns that use this short form."
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "uint",
+              "minimum": 0,
+              "default": 0
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "format": "uint",
+              "minimum": 0
+            }
+          }
+        ]
+      },
+      "post": {
+        "operationId": "pages_api_write_names",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Changes"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/names/accept": {
+      "post": {
+        "operationId": "pages_api_accept_names",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AcceptNames"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/names/file": {
+      "get": {
+        "operationId": "pages_api_names_file",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "parameters": [
+          {
+            "name": "source",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "table",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "The IRI of a table."
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": ""
+            }
+          },
+          {
+            "name": "show",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "`clear`, `suggested`, `unclear`, `protected`; or all.",
+              "default": ""
+            }
+          },
+          {
+            "name": "short",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Columns that use this short form."
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "uint",
+              "minimum": 0,
+              "default": 0
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "format": "uint",
+              "minimum": 0
+            }
+          }
+        ]
+      },
+      "post": {
+        "operationId": "pages_api_read_names_file",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/openapi.json": {
+      "get": {
+        "operationId": "contract",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/owners": {
+      "get": {
+        "operationId": "api_owners",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "operationId": "api_set_owners",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Owners"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/pages": {
+      "get": {
+        "operationId": "pages_api_pages",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "pages_api_propose_page",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PageSpec"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/pages/get": {
+      "get": {
+        "operationId": "pages_api_page",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "iri",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/pages/retire": {
+      "post": {
+        "operationId": "pages_api_retire_page",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Iri"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/pages/status": {
+      "post": {
+        "operationId": "pages_api_propose_page_status",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PageStatus"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/places": {
+      "put": {
+        "operationId": "pages_api_set_domains",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PlaceReq"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/plugins": {
+      "get": {
+        "operationId": "plugins_list",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/plugins/{provider}": {
+      "get": {
+        "operationId": "plugins_download",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "parameters": [
+          {
+            "name": "provider",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "put": {
+        "operationId": "plugins_save_link",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Links"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "provider",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ShareLink"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/proposals": {
+      "get": {
+        "operationId": "api_proposals",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/Status"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          {
+            "name": "kind",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/ProposalKind"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          {
+            "name": "found",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "boolean",
+                "null"
+              ],
+              "description": "Only what was found (`true`; relationships have a list of their own) or only what people\nand agents asked for (`false`)."
+            }
+          },
+          {
+            "name": "id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Only this one."
+            }
+          }
+        ]
+      }
+    },
+    "/api/proposals/bulk": {
+      "post": {
+        "operationId": "api_bulk_decide",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Bulk"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/proposals/publish": {
+      "post": {
+        "operationId": "api_approve_and_publish",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PublishThese"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/proposals/{id}": {
+      "get": {
+        "operationId": "api_proposal",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/proposals/{id}/decide": {
+      "post": {
+        "operationId": "api_decide",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Decide"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/proposals/{id}/edit": {
+      "get": {
+        "operationId": "pages_api_waiting_details",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "post": {
+        "operationId": "pages_api_correct_proposal",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EditSpec"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/proposals/{id}/entity-set": {
+      "post": {
+        "operationId": "pages_api_change_entity_set",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetReq"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/publish": {
+      "post": {
+        "operationId": "api_publish",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PublishReq"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/query/basis": {
+      "post": {
+        "operationId": "discovery_api_basis",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Explained"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/query/check": {
+      "post": {
+        "operationId": "api_check_query",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CheckReq"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/query/columns": {
+      "get": {
+        "operationId": "api_query_columns",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "table",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": ""
+            }
+          }
+        ]
+      }
+    },
+    "/api/query/examples": {
+      "get": {
+        "operationId": "api_query_examples",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/query/names": {
+      "get": {
+        "operationId": "api_query_names",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/query/values": {
+      "get": {
+        "operationId": "api_query_values",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "column",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": ""
+            }
+          },
+          {
+            "name": "labels",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "description": "What the values mean instead of the values.",
+              "default": false
+            }
+          }
+        ]
+      }
+    },
+    "/api/questions": {
+      "get": {
+        "operationId": "discovery_api_list_questions",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "list",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "relationship",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "/api/questions/parts": {
+      "get": {
+        "operationId": "discovery_api_question_parts",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "table",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/questions/write": {
+      "post": {
+        "operationId": "discovery_api_write_question",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Want"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/readiness": {
+      "get": {
+        "operationId": "pages_api_readiness",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "source",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "/api/relations": {
+      "get": {
+        "operationId": "pages_api_relations",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "table",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "The IRI of a table."
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Part of the name of a table or column.",
+              "default": ""
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "format": "uint",
+              "minimum": 0,
+              "description": "The most rows of each list."
+            }
+          },
+          {
+            "name": "waiting",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "description": "Without a table: the suggestions of all tables, the surest first.",
+              "default": false
+            }
+          },
+          {
+            "name": "in_use",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "description": "Without a table: those in use between all tables.",
+              "default": false
+            }
+          }
+        ]
+      },
+      "post": {
+        "operationId": "pages_api_propose_relation",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Pair"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/relations/accept": {
+      "post": {
+        "operationId": "pages_api_accept_relations",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Accept"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/relations/find": {
+      "post": {
+        "operationId": "pages_api_find_relations",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/relations/remove": {
+      "post": {
+        "operationId": "pages_api_remove_relation",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Pair"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/relations/stop": {
+      "post": {
+        "operationId": "pages_api_stop_relations",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/relationships/meaning": {
+      "get": {
+        "operationId": "discovery_api_relationships",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/relationships/wording": {
+      "put": {
+        "operationId": "discovery_api_word",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Word"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/resolve": {
+      "get": {
+        "operationId": "api_resolve",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "value",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "field",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "/api/resource": {
+      "get": {
+        "operationId": "api_resource",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "iri",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/results": {
+      "get": {
+        "operationId": "api_results",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "api_save_result",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaveResult"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/results/{id}": {
+      "get": {
+        "operationId": "api_result",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "api_remove_result",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/results/{id}/approve": {
+      "post": {
+        "operationId": "api_approve_result",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/results/{id}/compare": {
+      "post": {
+        "operationId": "api_compare_result",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/results/{id}/reproduce": {
+      "post": {
+        "operationId": "api_reproduce_result",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/revisions": {
+      "get": {
+        "operationId": "api_revisions",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/revisions/{n}": {
+      "get": {
+        "operationId": "api_revision",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "n",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/rollback": {
+      "post": {
+        "operationId": "api_rollback",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RollbackReq"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/rules": {
+      "get": {
+        "operationId": "pages_api_rules",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "pages_api_propose_rule",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RuleSpec"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/rules/check": {
+      "post": {
+        "operationId": "pages_api_check_rules",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/rules/retire": {
+      "post": {
+        "operationId": "pages_api_retire_rule",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Slug"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/search": {
+      "get": {
+        "operationId": "api_search",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "format": "uint",
+              "minimum": 0
+            }
+          }
+        ]
+      }
+    },
+    "/api/semantic-resources": {
+      "get": {
+        "operationId": "pages_api_semantic_resources",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "pages_api_propose_semantic_resource",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ResourceSpec"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/sources": {
+      "get": {
+        "operationId": "api_list_sources",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "source",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "With the columns of every table of this source."
+            }
+          },
+          {
+            "name": "table",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Only this table, with all that is known about its columns."
+            }
+          }
+        ]
+      },
+      "post": {
+        "operationId": "api_save_source",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaveSource"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/sources/{id}": {
+      "delete": {
+        "operationId": "api_remove_source",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/sources/{id}/connect": {
+      "post": {
+        "operationId": "api_connect",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/sources/{id}/discover": {
+      "post": {
+        "operationId": "api_discover",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/sources/{id}/files": {
+      "get": {
+        "operationId": "api_uploaded_files",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "post": {
+        "operationId": "api_upload_csv",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "name",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "replace",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "The table that gets a new version; none adds a table."
+            }
+          },
+          {
+            "name": "accept",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "description": "Replace although columns or types go away.",
+              "default": false
+            }
+          },
+          {
+            "name": "sheet",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "The sheet of a workbook that has several."
+            }
+          }
+        ]
+      }
+    },
+    "/api/sources/{id}/files/{table}": {
+      "get": {
+        "operationId": "api_original_file",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "table",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "version",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "format": "uint64",
+              "minimum": 0,
+              "description": "An earlier version; none for the one that is used."
+            }
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "api_remove_upload",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "table",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/sparql": {
+      "post": {
+        "operationId": "api_sparql",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SparqlReq"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/sparql/download": {
+      "post": {
+        "operationId": "api_sparql_download",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SparqlReq"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/sql": {
+      "post": {
+        "operationId": "api_sql",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SqlReq"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/sql/download": {
+      "post": {
+        "operationId": "api_sql_download",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SqlReq"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/status": {
+      "get": {
+        "operationId": "api_status",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/tokens": {
+      "get": {
+        "operationId": "api_list_tokens",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "api_issue_token",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IssueReq"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/tokens/{id}": {
+      "delete": {
+        "operationId": "api_revoke_token",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/validation/shapes": {
+      "get": {
+        "operationId": "api_validation_shapes",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "put": {
+        "operationId": "api_replace_validation_shapes",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/views": {
+      "get": {
+        "operationId": "pages_api_views",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "pages_api_propose_view",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ViewSpec"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/views/preview": {
+      "post": {
+        "operationId": "pages_api_preview_view",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Sql"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/views/retire": {
+      "post": {
+        "operationId": "pages_api_retire_view",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": true
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Name"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/docs/mcp": {
+      "get": {
+        "operationId": "plugins_routes_{{closure}}",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "SignIn": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string"
+          },
+          "password": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "email",
+          "password"
+        ]
+      },
+      "SignUp": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "password": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "email",
+          "name",
+          "password"
+        ]
+      },
+      "UseLink": {
+        "type": "object",
+        "properties": {
+          "link": {
+            "type": "string"
+          },
+          "email": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "default": null
+          },
+          "name": {
+            "type": "string",
+            "default": ""
+          },
+          "password": {
+            "type": "string",
+            "default": ""
+          }
+        },
+        "required": [
+          "link"
+        ]
+      },
+      "ChangePassword": {
+        "type": "object",
+        "properties": {
+          "current": {
+            "type": "string"
+          },
+          "password": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "current",
+          "password"
+        ]
+      },
+      "Invite": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string"
+          },
+          "scopes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Scope"
+            }
+          }
+        },
+        "required": [
+          "email",
+          "scopes"
+        ]
+      },
+      "Scope": {
+        "oneOf": [
+          {
+            "type": "string",
+            "const": "read",
+            "description": "Read published knowledge: layers, entities, proposals, revisions, resolve, IRIs."
+          },
+          {
+            "type": "string",
+            "const": "query",
+            "description": "Run SQL and SPARQL (including SQL_TABLE / SPARQL_TABLE) and export."
+          },
+          {
+            "type": "string",
+            "const": "review",
+            "description": "Run discovery, propose and decide on review items."
+          },
+          {
+            "type": "string",
+            "const": "publish",
+            "description": "Publish approved changes, roll back, import."
+          },
+          {
+            "type": "string",
+            "const": "admin",
+            "description": "Sources and their credentials, tokens, LLM providers and disclosures."
+          }
+        ]
+      },
+      "Rights": {
+        "type": "object",
+        "properties": {
+          "scopes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Scope"
+            }
+          }
+        },
+        "required": [
+          "scopes"
+        ]
+      },
+      "Detail": {
+        "type": "string",
+        "enum": [
+          "everything",
+          "tables",
+          "domains"
+        ]
+      },
+      "SaveSource": {
+        "type": "object",
+        "properties": {
+          "config": {
+            "$ref": "#/components/schemas/SourceConfig"
+          },
+          "secrets": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "Write-only. An empty string removes a stored secret.",
+            "default": {}
+          }
+        },
+        "required": [
+          "config"
+        ]
+      },
+      "SourceConfig": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/SourceKind"
+          },
+          "title": {
+            "type": "string"
+          },
+          "domain": {
+            "type": "string",
+            "description": "Default business domain for this source's tables."
+          },
+          "schema_domains": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "Domain overrides by schema name.",
+            "default": {}
+          },
+          "schemas": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Schemas to include (empty = all non-system schemas).",
+            "default": []
+          },
+          "selected_tables": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/TableRef"
+            },
+            "description": "None selects all tables (including for configurations created before table selection).\nSome selects only the listed table identities; an empty list selects none.",
+            "default": null
+          },
+          "excluded_columns": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ColumnRef"
+            },
+            "description": "Columns of selected tables that are left out everywhere: the graph, SQL, value\ndictionaries, agents and models. New columns of a selected table are included.",
+            "default": []
+          },
+          "settings": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "default": {}
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "title",
+          "domain"
+        ],
+        "description": "Non-secret source configuration (stored in `sources.json`, shown in the UI)."
+      },
+      "SourceKind": {
+        "oneOf": [
+          {
+            "type": "string",
+            "enum": [
+              "postgres",
+              "mysql",
+              "sqlite",
+              "databricks",
+              "snowflake",
+              "lakehouse",
+              "document_store",
+              "rdf_endpoint"
+            ]
+          },
+          {
+            "type": "string",
+            "const": "sqlserver",
+            "description": "Microsoft SQL Server and Azure SQL."
+          },
+          {
+            "type": "string",
+            "const": "csv",
+            "description": "CSV files uploaded into Invariant."
+          }
+        ]
+      },
+      "TableRef": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string"
+          },
+          "catalog": {
+            "type": "string"
+          },
+          "schema": {
+            "type": "string"
+          },
+          "table": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "source",
+          "catalog",
+          "schema",
+          "table"
+        ]
+      },
+      "ColumnRef": {
+        "type": "object",
+        "properties": {
+          "table": {
+            "$ref": "#/components/schemas/TableRef"
+          },
+          "column": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "table",
+          "column"
+        ]
+      },
+      "Owners": {
+        "type": "object",
+        "properties": {
+          "people": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "description": "The email addresses of the accounts that decide for an owner.",
+            "default": {}
+          },
+          "domains": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "The owner of a domain, by its short name.",
+            "default": {}
+          }
+        }
+      },
+      "SaveResult": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string",
+            "default": ""
+          },
+          "sql": {
+            "type": "string"
+          },
+          "params": {
+            "type": "object",
+            "additionalProperties": true,
+            "default": {}
+          }
+        },
+        "required": [
+          "title",
+          "sql"
+        ]
+      },
+      "TableSelection": {
+        "type": "object",
+        "properties": {
+          "tables": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TableRef"
+            }
+          },
+          "excluded_columns": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/ColumnRef"
+            },
+            "description": "Columns of these tables to leave out. Absent: as they are."
+          }
+        },
+        "required": [
+          "tables"
+        ]
+      },
+      "Status": {
+        "type": "string",
+        "enum": [
+          "pending",
+          "approved",
+          "rejected",
+          "published",
+          "superseded"
+        ]
+      },
+      "ProposalKind": {
+        "oneOf": [
+          {
+            "type": "string",
+            "enum": [
+              "concept_match",
+              "code_list_binding",
+              "value_mapping",
+              "alias",
+              "external_link",
+              "schema_change",
+              "stale_link",
+              "ambiguity",
+              "relationship",
+              "view",
+              "metric",
+              "rule",
+              "knowledge",
+              "semantic_resource",
+              "asset_page",
+              "entity_set"
+            ]
+          },
+          {
+            "type": "string",
+            "const": "world_links",
+            "description": "Entries of a dictionary linked to Wikidata, with names and facts from there."
+          },
+          {
+            "type": "string",
+            "const": "names",
+            "description": "Names, descriptions and sensitivity of tables and columns, or the glossary behind them."
+          },
+          {
+            "type": "string",
+            "const": "unbinding",
+            "description": "Entity matching is switched off for a column: its mappings are removed."
+          },
+          {
+            "type": "string",
+            "const": "entities",
+            "description": "Entities read from tables, places read from columns, or how entities belong together."
+          },
+          {
+            "type": "string",
+            "const": "domain",
+            "description": "A domain, or what belongs to it. It holds what to do, not statements: publishing does it."
+          }
+        ]
+      },
+      "Decide": {
+        "type": "object",
+        "properties": {
+          "approve": {
+            "type": "boolean"
+          },
+          "note": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "link_type": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "approve"
+        ]
+      },
+      "Bulk": {
+        "type": "object",
+        "properties": {
+          "ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "approve": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "ids",
+          "approve"
+        ]
+      },
+      "PublishThese": {
+        "type": "object",
+        "properties": {
+          "ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "message": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "ids"
+        ]
+      },
+      "AliasReq": {
+        "type": "object",
+        "properties": {
+          "entity": {
+            "type": "string"
+          },
+          "alias": {
+            "type": "string"
+          },
+          "lang": {
+            "type": "string",
+            "default": "en"
+          }
+        },
+        "required": [
+          "entity",
+          "alias"
+        ]
+      },
+      "PublishReq": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "RollbackReq": {
+        "type": "object",
+        "properties": {
+          "target": {
+            "type": "integer",
+            "format": "uint64",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "target"
+        ]
+      },
+      "SqlReq": {
+        "type": "object",
+        "properties": {
+          "sql": {
+            "type": "string"
+          },
+          "params": {
+            "type": "object",
+            "additionalProperties": true,
+            "default": {}
+          },
+          "explain": {
+            "type": "boolean",
+            "default": false
+          },
+          "fresh": {
+            "type": "boolean",
+            "description": "Reads the sources, also if the same was asked a moment ago.",
+            "default": false
+          },
+          "max_rows": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "uint",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "sql"
+        ]
+      },
+      "SparqlReq": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string"
+          },
+          "fresh": {
+            "type": "boolean",
+            "description": "Reads the sources, also if the same was asked a moment ago.",
+            "default": false
+          },
+          "params": {
+            "type": "object",
+            "additionalProperties": true,
+            "default": {}
+          },
+          "max_rows": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "uint",
+            "minimum": 0,
+            "description": "The most rows or statements to send; none for all. The answer says how many there are."
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "CheckReq": {
+        "type": "object",
+        "properties": {
+          "language": {
+            "type": "string"
+          },
+          "query": {
+            "type": "string"
+          },
+          "params": {
+            "type": "object",
+            "additionalProperties": true,
+            "default": {}
+          }
+        },
+        "required": [
+          "language",
+          "query"
+        ]
+      },
+      "ExportRequest": {
+        "type": "object",
+        "properties": {
+          "revision": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "uint64",
+            "minimum": 0
+          },
+          "domain": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "graphs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "default": []
+          },
+          "subjects": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "default": []
+          },
+          "include_dependencies": {
+            "type": "boolean",
+            "default": true
+          },
+          "format": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Format"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          }
+        }
+      },
+      "Format": {
+        "type": "string",
+        "enum": [
+          "json_ld",
+          "trig",
+          "n_quads",
+          "turtle_per_graph",
+          "yaml_ld",
+          "ossie",
+          "okf",
+          "r2rml"
+        ]
+      },
+      "IssueReq": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "scopes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Scope"
+            }
+          },
+          "ttl_days": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64"
+          }
+        },
+        "required": [
+          "name",
+          "scopes"
+        ]
+      },
+      "LlmConfigReq": {
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "type": "boolean"
+          },
+          "model": {
+            "type": "string"
+          },
+          "endpoint": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "api_key": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Write-only. Omit to keep, empty to remove."
+          }
+        },
+        "required": [
+          "enabled",
+          "model"
+        ]
+      },
+      "LlmModelsReq": {
+        "type": "object",
+        "properties": {
+          "api_key": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "endpoint": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "description": "Settings to try before they are stored; what is left out is taken from the stored ones."
+      },
+      "PrepareReq": {
+        "type": "object",
+        "properties": {
+          "provider": {
+            "$ref": "#/components/schemas/ProviderKind"
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Source ids to describe; empty means every connected source.",
+            "default": []
+          },
+          "include_values": {
+            "type": "boolean",
+            "description": "Also disclose already-published codes from approved, non-sensitive fields.",
+            "default": false
+          },
+          "max_values_per_field": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "uint",
+            "minimum": 0,
+            "description": "At most this many codes per field.",
+            "default": null
+          }
+        },
+        "required": [
+          "provider"
+        ]
+      },
+      "ProviderKind": {
+        "oneOf": [
+          {
+            "type": "string",
+            "enum": [
+              "open_ai",
+              "anthropic",
+              "open_router"
+            ]
+          },
+          {
+            "type": "string",
+            "const": "local",
+            "description": "Any OpenAI-compatible server on your own hardware (Ollama, vLLM, llama.cpp, LM Studio)."
+          },
+          {
+            "type": "string",
+            "const": "open_ai_compatible",
+            "description": "Any other service or gateway with an OpenAI-compatible API, at a URL the operator gives."
+          }
+        ]
+      },
+      "PageSpec": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "IRI of the page; empty for a new one.",
+            "default": ""
+          },
+          "expected": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Version returned by the page API when the editor opened.",
+            "default": null
+          },
+          "title": {
+            "type": "string"
+          },
+          "synonyms": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "default": []
+          },
+          "definition": {
+            "type": "string",
+            "default": ""
+          },
+          "domain": {
+            "type": "string",
+            "default": ""
+          },
+          "owner": {
+            "type": "string",
+            "default": ""
+          },
+          "markdown": {
+            "type": "string",
+            "default": ""
+          },
+          "status": {
+            "type": "string",
+            "default": ""
+          },
+          "held_in": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Columns, view columns, tables, views or documents that hold this concept.",
+            "default": []
+          },
+          "values": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Code list or entity set whose members are the concept's values.",
+            "default": null
+          },
+          "broader": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "default": []
+          },
+          "related": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "default": []
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Documents or URLs the page was written from.",
+            "default": []
+          },
+          "assets": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Untyped links: dashboards and the like.",
+            "default": []
+          }
+        },
+        "required": [
+          "title"
+        ]
+      },
+      "ResourceSpec": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string",
+            "default": ""
+          },
+          "language": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "default": null
+          },
+          "domain": {
+            "type": "string",
+            "default": ""
+          }
+        },
+        "required": [
+          "label"
+        ],
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "const": "class"
+              },
+              "parent": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "concept": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "const": "entity"
+              },
+              "class": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "const": "object_property"
+              },
+              "domain_class": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "range_class": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "concept": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "const": "datatype_property"
+              },
+              "domain_class": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "datatype": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "concept": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          }
+        ]
+      },
+      "EditSpec": {
+        "type": "object",
+        "properties": {
+          "iri": {
+            "type": "string"
+          },
+          "expected": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "default": null
+          },
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string",
+            "default": ""
+          },
+          "synonyms": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "default": []
+          },
+          "codes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "default": []
+          },
+          "links": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "description": "Links that are left out stay as they are.",
+            "default": {}
+          }
+        },
+        "required": [
+          "iri",
+          "name"
+        ]
+      },
+      "Removal": {
+        "type": "object",
+        "properties": {
+          "iri": {
+            "type": "string"
+          },
+          "expected": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "iri"
+        ]
+      },
+      "PageStatus": {
+        "type": "object",
+        "properties": {
+          "iri": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "expected": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "iri",
+          "status"
+        ]
+      },
+      "Iri": {
+        "type": "object",
+        "properties": {
+          "iri": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "iri"
+        ]
+      },
+      "AssetSpec": {
+        "type": "object",
+        "properties": {
+          "asset": {
+            "type": "string"
+          },
+          "expected": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "default": null
+          },
+          "description": {
+            "type": "string",
+            "default": ""
+          },
+          "markdown": {
+            "type": "string",
+            "default": ""
+          },
+          "domain": {
+            "type": "string",
+            "default": ""
+          }
+        },
+        "required": [
+          "asset"
+        ]
+      },
+      "ViewSpec": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "SQL name: `views.<name>`."
+          },
+          "title": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string",
+            "default": ""
+          },
+          "domain": {
+            "type": "string"
+          },
+          "concept": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Business concept the rows of this view are instances of.",
+            "default": null
+          },
+          "sql": {
+            "type": "string"
+          },
+          "columns": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ViewColumn"
+            },
+            "description": "Filled in by planning the SQL, never by the client.",
+            "default": []
+          },
+          "based_on": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Source tables the plan reads, as IRIs. Filled in by planning.",
+            "default": []
+          }
+        },
+        "required": [
+          "name",
+          "title",
+          "domain",
+          "sql"
+        ]
+      },
+      "ViewColumn": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "data_type": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "data_type"
+        ]
+      },
+      "Sql": {
+        "type": "object",
+        "properties": {
+          "sql": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "sql"
+        ]
+      },
+      "Name": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "name"
+        ]
+      },
+      "MetricSpec": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Used in SQL as `METRIC(name)`; made from the term when empty.",
+            "default": ""
+          },
+          "concept": {
+            "type": "string",
+            "description": "The concept page this calculates. Empty: a new one is proposed with the metric.",
+            "default": ""
+          },
+          "title": {
+            "type": "string",
+            "default": ""
+          },
+          "synonyms": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "default": []
+          },
+          "definition": {
+            "type": "string",
+            "default": ""
+          },
+          "domain": {
+            "type": "string",
+            "default": ""
+          },
+          "owner": {
+            "type": "string",
+            "default": ""
+          },
+          "sql": {
+            "type": "string"
+          },
+          "unit": {
+            "type": "string",
+            "description": "What the number counts, such as EUR or kg.",
+            "default": ""
+          }
+        },
+        "required": [
+          "sql"
+        ]
+      },
+      "MetricSql": {
+        "type": "object",
+        "properties": {
+          "sql": {
+            "type": "string"
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "A published metric to compare with."
+          }
+        },
+        "required": [
+          "sql"
+        ]
+      },
+      "RuleSpec": {
+        "type": "object",
+        "properties": {
+          "slug": {
+            "type": "string",
+            "description": "Stable identifier; derived from the title when empty.",
+            "default": ""
+          },
+          "title": {
+            "type": "string"
+          },
+          "definition": {
+            "type": "string"
+          },
+          "domain": {
+            "type": "string",
+            "default": "shared"
+          },
+          "owner": {
+            "type": "string",
+            "default": ""
+          },
+          "severity": {
+            "type": "string",
+            "default": "warn"
+          },
+          "applies_to": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "select": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "SHACL-SPARQL SELECT using `$this`; rows are violations. Empty: documented only.",
+            "default": null
+          }
+        },
+        "required": [
+          "title",
+          "definition",
+          "applies_to"
+        ]
+      },
+      "Slug": {
+        "type": "object",
+        "properties": {
+          "slug": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "slug"
+        ]
+      },
+      "DomainReq": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string",
+            "default": ""
+          },
+          "parent": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "default": null
+          }
+        },
+        "required": [
+          "title"
+        ]
+      },
+      "AssignReq": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "default": []
+          },
+          "add": {
+            "type": "boolean",
+            "description": "Include them here too, instead of moving them away from where they are.",
+            "default": false
+          },
+          "leave": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "What is no longer in this domain.",
+            "default": []
+          }
+        }
+      },
+      "PlaceReq": {
+        "type": "object",
+        "properties": {
+          "iri": {
+            "type": "string"
+          },
+          "home": {
+            "type": "string"
+          },
+          "also": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "default": []
+          }
+        },
+        "required": [
+          "iri",
+          "home"
+        ],
+        "description": "All domains of one thing: the one that looks after it and the others that include it."
+      },
+      "MatchingReq": {
+        "type": "object",
+        "properties": {
+          "column": {
+            "type": "string"
+          },
+          "on": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "column",
+          "on"
+        ]
+      },
+      "MeaningReq": {
+        "type": "object",
+        "properties": {
+          "column": {
+            "type": "string"
+          },
+          "values": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "They all get this meaning, as one change."
+          },
+          "meaning": {
+            "$ref": "#/components/schemas/ValueMeaning"
+          }
+        },
+        "required": [
+          "column",
+          "values",
+          "meaning"
+        ]
+      },
+      "ValueMeaning": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "entry": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "entry"
+            ],
+            "additionalProperties": false,
+            "description": "This entry of the column's dictionary."
+          },
+          {
+            "type": "string",
+            "const": "nothing",
+            "description": "Nothing: the value is not read with the dictionary."
+          },
+          {
+            "type": "string",
+            "const": "dictionary",
+            "description": "Whatever the dictionary says: takes an earlier exception back."
+          }
+        ],
+        "description": "What a value means in one column, when the dictionary alone does not say it."
+      },
+      "SetReq": {
+        "type": "object",
+        "properties": {
+          "set": {
+            "$ref": "#/components/schemas/SetChoice"
+          }
+        },
+        "required": [
+          "set"
+        ]
+      },
+      "SetChoice": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "existing": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "existing"
+            ],
+            "additionalProperties": false,
+            "description": "Use an existing code list or entity set."
+          },
+          {
+            "type": "object",
+            "properties": {
+              "new": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "new"
+            ],
+            "additionalProperties": false,
+            "description": "Create a new entity set, named like this, from the column's values."
+          }
+        ]
+      },
+      "Pair": {
+        "type": "object",
+        "properties": {
+          "from": {
+            "type": "string"
+          },
+          "to": {
+            "type": "string"
+          },
+          "with": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "string"
+                }
+              ],
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "description": "More columns that belong to the key: the names in both tables.",
+            "default": []
+          },
+          "join": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The key of several columns to take back."
+          }
+        },
+        "required": [
+          "from",
+          "to"
+        ]
+      },
+      "Accept": {
+        "type": "object",
+        "properties": {
+          "ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "default": []
+          },
+          "likely": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "uint",
+            "minimum": 0,
+            "description": "All likely ones, of `table` or everywhere. The number is the one the person saw, so\nnothing is added that came in between."
+          },
+          "table": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "Changes": {
+        "type": "object",
+        "properties": {
+          "changes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Change"
+            }
+          }
+        },
+        "required": [
+          "changes"
+        ]
+      },
+      "Change": {
+        "type": "object",
+        "properties": {
+          "iri": {
+            "type": "string"
+          },
+          "title": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "default": null
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "default": null
+          },
+          "sensitivity": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "default": null
+          }
+        },
+        "required": [
+          "iri"
+        ],
+        "description": "What is left out stays as it is; an empty text removes it."
+      },
+      "AcceptNames": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "table": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "seen": {
+            "type": "integer",
+            "format": "uint",
+            "minimum": 0,
+            "description": "The number the person saw, so that nothing is accepted that came in between."
+          }
+        },
+        "required": [
+          "seen"
+        ]
+      },
+      "Entries": {
+        "type": "object",
+        "properties": {
+          "entries": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Entry"
+            }
+          }
+        },
+        "required": [
+          "entries"
+        ]
+      },
+      "Entry": {
+        "type": "object",
+        "properties": {
+          "short": {
+            "type": "string",
+            "description": "`KST`, or a whole name such as `ZZ_MAP_07`."
+          },
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string",
+            "default": ""
+          },
+          "source": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "It means this in one source only.",
+            "default": null
+          }
+        },
+        "required": [
+          "short",
+          "name"
+        ],
+        "description": "A short form the organisation explained."
+      },
+      "Question": {
+        "type": "object",
+        "properties": {
+          "question": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "question"
+        ]
+      },
+      "LlmAsk": {
+        "type": "object",
+        "properties": {
+          "provider": {
+            "$ref": "#/components/schemas/ProviderKind"
+          },
+          "question": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "provider",
+          "question"
+        ]
+      },
+      "LlmQuery": {
+        "type": "object",
+        "properties": {
+          "provider": {
+            "$ref": "#/components/schemas/ProviderKind"
+          },
+          "task": {
+            "$ref": "#/components/schemas/HelpTask"
+          },
+          "language": {
+            "type": "string"
+          },
+          "query": {
+            "type": "string"
+          },
+          "params": {
+            "type": "object",
+            "additionalProperties": true,
+            "default": {}
+          },
+          "error": {
+            "type": "string",
+            "default": ""
+          }
+        },
+        "required": [
+          "provider",
+          "task",
+          "language",
+          "query"
+        ]
+      },
+      "HelpTask": {
+        "type": "string",
+        "enum": [
+          "explain",
+          "fix"
+        ]
+      },
+      "LlmDraft": {
+        "type": "object",
+        "properties": {
+          "provider": {
+            "$ref": "#/components/schemas/ProviderKind"
+          },
+          "document": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "provider",
+          "document"
+        ]
+      },
+      "New": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "columns": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The columns that say which thing a row is about. No table has to list them.",
+            "default": []
+          },
+          "label": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The column with what they are called, if there is one."
+          },
+          "tables": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/Listed"
+            },
+            "description": "Tables that list them, for who knows them already."
+          },
+          "strategy": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Strategy"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "title"
+        ]
+      },
+      "Listed": {
+        "type": "object",
+        "properties": {
+          "table": {
+            "type": "string"
+          },
+          "on": {
+            "type": "boolean"
+          },
+          "roles": {
+            "$ref": "#/components/schemas/Roles"
+          },
+          "because": {
+            "type": "string",
+            "description": "Why it was found. Empty where a person chose it.",
+            "default": ""
+          }
+        },
+        "required": [
+          "table",
+          "on",
+          "roles"
+        ],
+        "description": "A table that lists things, by its IRI."
+      },
+      "Roles": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string",
+            "description": "A column of the table, or of the one in `names_in`. Empty where nothing says what they are\ncalled; then they are called like their key.",
+            "default": ""
+          },
+          "identifies": {
+            "type": "boolean",
+            "description": "Each value of the key is one thing, in however many rows it is and in every table whose\nkey says so too. The table has rows about them and need not list them."
+          },
+          "names_in": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/NamesIn"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "traits": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "The columns of the properties that are compared, by the names in [`Strategy::traits`].",
+            "default": {}
+          }
+        },
+        "required": [
+          "key"
+        ],
+        "description": "Which column says what."
+      },
+      "NamesIn": {
+        "type": "object",
+        "properties": {
+          "table": {
+            "type": "string"
+          },
+          "key": {
+            "type": "string"
+          },
+          "language": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "table",
+          "key"
+        ],
+        "description": "The names of the things are in another table, one row for each thing and language."
+      },
+      "Strategy": {
+        "type": "object",
+        "properties": {
+          "people": {
+            "type": "boolean",
+            "description": "The things are people. Two can have the same name, so a name never decides alone.",
+            "default": false
+          },
+          "repeats": {
+            "type": "boolean",
+            "description": "One table can list the same thing more than once. Otherwise two rows are two things.",
+            "default": false
+          },
+          "traits": {
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/Trait"
+            },
+            "description": "The properties that are compared, by a short name that stays the same.",
+            "default": {}
+          },
+          "sure": {
+            "type": "number",
+            "format": "double",
+            "description": "From here on two records are put together without asking.",
+            "default": 0.85
+          },
+          "ignore": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Ignore"
+            },
+            "description": "What does not matter when the keys of tables that share them are compared."
+          },
+          "without": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Words of names that say nothing here, such as `Ltd` or `Station`."
+          }
+        },
+        "description": "How the things of a type are told apart."
+      },
+      "Trait": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "What people call it: `VAT number`."
+          },
+          "how": {
+            "$ref": "#/components/schemas/How"
+          },
+          "ignore": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/Ignore"
+            },
+            "description": "What somebody said about comparing it. Without that case and separators do not matter, and\n`n/a` or `0000` is none."
+          }
+        },
+        "required": [
+          "name",
+          "how"
+        ]
+      },
+      "How": {
+        "oneOf": [
+          {
+            "type": "string",
+            "const": "identifier",
+            "description": "A number that only one of them has: the same is the same thing, another one is another."
+          },
+          {
+            "type": "string",
+            "const": "scope",
+            "description": "Another value is another thing, such as another manufacturer. The same says little."
+          },
+          {
+            "type": "string",
+            "const": "fact",
+            "description": "The same value supports the same name, the more the fewer have it. Another one makes it\ndoubtful."
+          }
+        ],
+        "description": "What a property says about two records."
+      },
+      "Ignore": {
+        "oneOf": [
+          {
+            "type": "string",
+            "const": "leading_zeros",
+            "description": "`00123` is `123`, also where a spreadsheet made `123.0` of it."
+          },
+          {
+            "type": "string",
+            "const": "case",
+            "description": "`ab-1` is `AB-1`."
+          },
+          {
+            "type": "string",
+            "const": "separators",
+            "description": "`DE 123.456` is `DE123456`."
+          }
+        ],
+        "description": "What does not matter when two identifiers are compared. Nothing is ignored unless somebody\nsays so: `00123` and `123` are two things in one system and one in another."
+      },
+      "Find": {
+        "type": "object",
+        "properties": {
+          "types": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "review": {
+            "type": "boolean",
+            "description": "Put what is sure into Review right away. The rest stays a question.",
+            "default": false
+          }
+        },
+        "required": [
+          "types"
+        ]
+      },
+      "Choice": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "tables": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/Listed"
+            }
+          },
+          "strategy": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Strategy"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "off": {
+            "type": "boolean",
+            "default": false
+          }
+        }
+      },
+      "Define": {
+        "type": "object",
+        "properties": {
+          "property": {
+            "$ref": "#/components/schemas/Spec"
+          },
+          "paid": {
+            "type": "boolean",
+            "description": "Somebody agreed that sources which are paid by use are read.",
+            "default": false
+          }
+        },
+        "required": [
+          "property"
+        ]
+      },
+      "Spec": {
+        "type": "object",
+        "properties": {
+          "iri": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The property that is changed. A new one has none."
+          },
+          "title": {
+            "type": "string",
+            "default": ""
+          },
+          "description": {
+            "type": "string",
+            "default": ""
+          },
+          "role": {
+            "$ref": "#/components/schemas/PropertyRole",
+            "default": "attribute"
+          },
+          "datatype": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "A datatype of XML Schema, by its name or its address."
+          },
+          "to": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The list that the others are in, for a relationship."
+          },
+          "external": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The property of Wikidata or another vocabulary that says this too."
+          },
+          "columns": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The columns that say it, by their IRIs.",
+            "default": []
+          },
+          "ignore": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/Ignore"
+            },
+            "description": "What does not matter when identifiers are compared. Left out, it stays as it is; a new one\nis compared exactly as it is written."
+          },
+          "preferred": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The column that counts where several say something different."
+          },
+          "about": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "Which identifier of its table a column belongs to, where the table has several: the\nbilling city says something about the billing municipality."
+          }
+        },
+        "description": "What a person says about a property."
+      },
+      "PropertyRole": {
+        "oneOf": [
+          {
+            "type": "string",
+            "enum": [
+              "attribute"
+            ]
+          },
+          {
+            "type": "string",
+            "const": "identifier",
+            "description": "The same value is the same thing."
+          },
+          {
+            "type": "string",
+            "const": "label",
+            "description": "What it is called."
+          },
+          {
+            "type": "string",
+            "const": "relationship",
+            "description": "It names another thing."
+          }
+        ]
+      },
+      "OfColumn": {
+        "type": "object",
+        "properties": {
+          "property": {
+            "type": "string"
+          },
+          "column": {
+            "type": "string",
+            "default": ""
+          }
+        },
+        "required": [
+          "property"
+        ]
+      },
+      "Columns": {
+        "type": "object",
+        "properties": {
+          "columns": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "columns"
+        ]
+      },
+      "Seek": {
+        "type": "object",
+        "properties": {
+          "provider": {
+            "type": "string",
+            "default": ""
+          },
+          "is": {
+            "$ref": "#/components/schemas/Is",
+            "default": "property"
+          },
+          "words": {
+            "type": "string",
+            "default": ""
+          },
+          "iri": {
+            "type": "string",
+            "default": ""
+          },
+          "property": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The property it is for, to compare it with its values.",
+            "default": null
+          }
+        },
+        "description": "What a person asks for: words, or an address."
+      },
+      "Is": {
+        "type": "string",
+        "enum": [
+          "class",
+          "property"
+        ]
+      },
+      "Same": {
+        "type": "object",
+        "properties": {
+          "class": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "properties": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "default": {}
+          }
+        },
+        "description": "What somebody chose. An empty address takes a meaning away."
+      },
+      "Assign": {
+        "type": "object",
+        "properties": {
+          "slug": {
+            "type": "string"
+          },
+          "property": {
+            "type": "string"
+          },
+          "column": {
+            "type": "string"
+          },
+          "on": {
+            "type": "boolean"
+          },
+          "about": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The identifier next to it that it belongs to."
+          },
+          "paid": {
+            "type": "boolean",
+            "default": false
+          }
+        },
+        "required": [
+          "slug",
+          "property",
+          "column",
+          "on"
+        ]
+      },
+      "Decide2": {
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "pairs": {
+                "type": "array",
+                "items": {
+                  "type": "array",
+                  "prefixItems": [
+                    {
+                      "type": "array",
+                      "prefixItems": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "string"
+                        }
+                      ],
+                      "minItems": 2,
+                      "maxItems": 2
+                    },
+                    {
+                      "type": "array",
+                      "prefixItems": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "string"
+                        }
+                      ],
+                      "minItems": 2,
+                      "maxItems": 2
+                    }
+                  ],
+                  "minItems": 2,
+                  "maxItems": 2
+                }
+              },
+              "same": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "pairs",
+              "same"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "why": {
+                "type": "string"
+              },
+              "seen": {
+                "type": "integer",
+                "format": "uint",
+                "minimum": 0
+              },
+              "same": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "why",
+              "seen",
+              "same"
+            ],
+            "description": "All with one reason, and how many the person saw."
+          },
+          {
+            "type": "object",
+            "properties": {
+              "take_out": {
+                "type": "array",
+                "prefixItems": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "string"
+                  }
+                ],
+                "minItems": 2,
+                "maxItems": 2
+              }
+            },
+            "required": [
+              "take_out"
+            ]
+          }
+        ]
+      },
+      "Build": {
+        "type": "object",
+        "properties": {
+          "paid": {
+            "type": "boolean",
+            "description": "Somebody agreed that sources which are paid by use are read.",
+            "default": false
+          }
+        }
+      },
+      "Extracting": {
+        "type": "object",
+        "properties": {
+          "columns": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "All suggested ones where it is empty.",
+            "default": []
+          },
+          "as": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/As"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "For one column: what a person chose. Otherwise each is read as suggested."
+          },
+          "paid": {
+            "type": "boolean",
+            "default": false
+          }
+        }
+      },
+      "As": {
+        "oneOf": [
+          {
+            "type": "string",
+            "enum": [
+              "nothing"
+            ]
+          },
+          {
+            "type": "string",
+            "const": "identifier",
+            "description": "The number of a thing, here or where it is listed."
+          },
+          {
+            "type": "string",
+            "const": "entity",
+            "description": "Things: companies, cities, products."
+          },
+          {
+            "type": "string",
+            "const": "dictionary",
+            "description": "Codes with a meaning, such as a status."
+          }
+        ]
+      },
+      "Same2": {
+        "type": "object",
+        "properties": {
+          "entities": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "same": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "entities",
+          "same"
+        ]
+      },
+      "Want": {
+        "type": "object",
+        "properties": {
+          "table": {
+            "type": "string",
+            "description": "The table whose rows are asked for."
+          },
+          "only": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Only"
+            }
+          },
+          "add": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Add"
+            }
+          },
+          "by": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Columns to count or add up by.",
+            "default": []
+          },
+          "measure": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "`count`, `sum:<column>`, `average:<column>` or `metric:<name>`. Without one the rows are\nlisted.",
+            "default": null
+          }
+        },
+        "required": [
+          "table"
+        ],
+        "description": "A question in parts, from which the query is written."
+      },
+      "Only": {
+        "type": "object",
+        "properties": {
+          "column": {
+            "type": "string"
+          },
+          "entities": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The things that are meant, by their addresses."
+          }
+        },
+        "required": [
+          "column",
+          "entities"
+        ],
+        "description": "A column that something is asked about."
+      },
+      "Add": {
+        "type": "object",
+        "properties": {
+          "column": {
+            "type": "string"
+          },
+          "property": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "column",
+          "property"
+        ],
+        "description": "Something the graph knows about what a column names."
+      },
+      "Explained": {
+        "type": "object",
+        "properties": {
+          "language": {
+            "type": "string"
+          },
+          "query": {
+            "type": "string"
+          },
+          "params": {
+            "type": "object",
+            "additionalProperties": true,
+            "default": {}
+          }
+        },
+        "required": [
+          "language",
+          "query"
+        ]
+      },
+      "LinkSearch": {
+        "type": "object",
+        "properties": {
+          "list": {
+            "type": "string"
+          },
+          "provider": {
+            "type": "string",
+            "default": ""
+          },
+          "names": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The entries whose names may leave the server.",
+            "default": []
+          },
+          "identifiers": {
+            "type": "boolean",
+            "description": "Their identifiers may leave as well.",
+            "default": false
+          },
+          "numbers": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The entries whose identifiers may leave, also where the name may not. Empty means those of\n`names`.",
+            "default": []
+          },
+          "languages": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The languages of the names that come back. Empty means as the last time.",
+            "default": []
+          },
+          "facts": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Published facts to read again. Then nothing is searched, and no name is sent.",
+            "default": []
+          },
+          "entries": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The entries that this is about. Empty means all that are linked.",
+            "default": []
+          }
+        },
+        "required": [
+          "list"
+        ],
+        "description": "What a person agreed to send. Nothing leaves without this call."
+      },
+      "Accept2": {
+        "type": "object",
+        "properties": {
+          "list": {
+            "type": "string"
+          },
+          "links": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Choice2"
+            }
+          },
+          "facts": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "default": []
+          },
+          "names": {
+            "type": "boolean",
+            "default": false
+          }
+        },
+        "required": [
+          "list",
+          "links"
+        ]
+      },
+      "Choice2": {
+        "type": "object",
+        "properties": {
+          "entry": {
+            "type": "string"
+          },
+          "item": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "entry",
+          "item"
+        ]
+      },
+      "Word": {
+        "type": "object",
+        "properties": {
+          "columns": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "title": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "on": {
+            "type": "boolean",
+            "default": true
+          }
+        },
+        "required": [
+          "columns"
+        ],
+        "description": "What a person says a column means for the things of its table."
+      },
+      "ShareLink": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "url"
+        ]
+      },
+      "Links": {
+        "type": "object",
+        "properties": {
+          "origin": {
+            "type": "string"
+          },
+          "chatgpt": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "claude": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "origin"
+        ]
+      }
+    },
+    "securitySchemes": {
+      "token": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    }
+  },
+  "security": [
+    {
+      "token": []
+    }
+  ]
+}

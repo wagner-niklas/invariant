@@ -1,0 +1,18 @@
+{
+  "name": "invariant",
+  "private": true,
+  "packageManager": "bun@1.5.0",
+  "workspaces": [
+    "apps/web"
+  ],
+  "scripts": {
+    "dev": "bun scripts/dev.mjs",
+    "start": "bun scripts/dev.mjs",
+    "build": "bun scripts/tasks.mjs build",
+    "test": "bun scripts/tasks.mjs test",
+    "typecheck": "bun run --filter @invariant/web typecheck",
+    "api-types": "bun scripts/api-types.mjs",
+    "clean": "bun scripts/tasks.mjs clean",
+    "doctor": "bun scripts/tasks.mjs doctor"
+  }
+}

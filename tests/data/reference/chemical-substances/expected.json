@@ -1,0 +1,50 @@
+{
+ "about": "Substances by CAS number in a safety register, their batches in stock and laboratory tests.",
+ "systems": [
+  "safety",
+  "warehouse",
+  "laboratory"
+ ],
+ "relationships": [
+  [
+   "warehouse.stock.cas",
+   "safety.substances.cas_no"
+  ],
+  [
+   "laboratory.tests.batch",
+   "warehouse.stock.batch"
+  ]
+ ],
+ "types": [
+  {
+   "title": "Substance",
+   "identifiers": [
+    "safety.substances.cas_no",
+    "warehouse.stock.cas"
+   ],
+   "label": "safety.substances.substance",
+   "entities": 25,
+   "properties": [
+    {
+     "title": "Storage limit",
+     "datatype": "integer",
+     "columns": [
+      "safety.substances.max_storage_kg"
+     ],
+     "values": 25,
+     "external": "https://example.org/chemistry#storageLimit"
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "sql": "SELECT sum(kg) AS kg FROM warehouse.files.stock WHERE LABEL(cas) = 'Acetone'",
+   "rows": [
+    [
+     6477
+    ]
+   ]
+  }
+ ]
+}

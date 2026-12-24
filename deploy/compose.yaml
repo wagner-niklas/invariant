@@ -1,0 +1,35 @@
+# Invariant on a server, with HTTPS. Copy .env.example to .env, fill it in, then:
+#   docker compose up --build -d
+#   docker compose logs invariant    # the link to create the administrator account
+name: invariant
+
+services:
+  invariant:
+    build: ..
+    image: invariant
+    restart: unless-stopped
+    environment:
+      INVARIANT_PUBLIC_URL: https://${INVARIANT_DOMAIN:?Set INVARIANT_DOMAIN in .env}
+      INVARIANT_BASE_IRI: ${INVARIANT_BASE_IRI:-https://${INVARIANT_DOMAIN}/}
+      INVARIANT_ADMIN_EMAIL: ${INVARIANT_ADMIN_EMAIL:?Set INVARIANT_ADMIN_EMAIL in .env}
+      INVARIANT_SECRET_KEY: ${INVARIANT_SECRET_KEY:?Set INVARIANT_SECRET_KEY in .env}
+      INVARIANT_SIGN_UP: "0" # only an administrator lets people in, by invitation
+    volumes:
+      - data:/data
+    security_opt: ["no-new-privileges:true"]
+    # No ports: only Caddy can reach it.
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on: [invariant]
+    environment:
+      INVARIANT_DOMAIN: ${INVARIANT_DOMAIN}
+    ports: ["80:80", "443:443", "443:443/udp"]
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - certificates:/data
+
+volumes:
+  data: {}
+  certificates: {}

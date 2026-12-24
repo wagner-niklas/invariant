@@ -1,0 +1,68 @@
+[workspace]
+resolver = "3"
+members = ["apps/server", "crates/*", "tests"]
+default-members = ["apps/server"]
+# The benchmark needs other features of Arrow and DataFusion. In here, every build of the whole
+# workspace would compile and keep a second copy of both.
+exclude = ["apps/bench"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+rust-version = "1.95"
+
+# The first two are matters of taste: naming every tuple or bundling every argument would not make
+# this code clearer.
+[workspace.lints.clippy]
+type_complexity = "allow"
+too_many_arguments = "allow"
+
+# The linker remarks on the size of the program after every build.
+[workspace.lints.rust]
+linker_messages = "allow"
+
+[workspace.dependencies]
+# With RDF 1.2 (triple terms, base direction) wherever `invariant-core` has its `validation` feature.
+oxigraph = "0.5.14"
+datafusion = "55"
+# The version DataFusion uses: parsed statements are handed to it.
+sqlparser = { version = "0.62", features = ["visitor"] }
+tokio = { version = "1", features = ["full"] }
+tokio-postgres = { version = "0.7", features = ["with-serde_json-1", "with-chrono-0_4"] }
+deadpool-postgres = "0.14"
+axum = { version = "0.8", features = ["macros"] }
+tower-http = { version = "0.6", features = ["cors", "compression-gzip", "trace"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+serde_yaml = "0.9"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+rust-embed = { version = "8", features = ["interpolate-folder-path"] }
+anyhow = "1"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+uuid = { version = "1", features = ["v4", "v7", "serde"] }
+chrono = { version = "0.4", features = ["serde"] }
+sha2 = "0.10"
+hex = "0.4"
+parking_lot = "0.12"
+arc-swap = "1"
+futures = "0.3"
+async-stream = "0.3"
+rand = "0.9"
+unicode-normalization = "0.1"
+base64 = "0.22"
+argon2 = "0.5"
+mime_guess = "2"
+tempfile = "3"
+
+# Enough to name file and line when something fails. Full debug information made every build
+# several times larger; set `debug = true` to step through the code in a debugger.
+[profile.dev]
+debug = "line-tables-only"
+
+# The graph store, the query engine and the validators do the heavy work. Optimised once, they
+# are several times faster in `bun run dev` too; the code in this repository still compiles fast.
+[profile.dev.package."*"]
+opt-level = 2
+debug = false

@@ -1,0 +1,3 @@
+# The notice about a macro of a dependency would follow every build.
+[future-incompat-report]
+frequency = "never"

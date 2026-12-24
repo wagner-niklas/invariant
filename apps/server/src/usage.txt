@@ -1,0 +1,30 @@
+invariant — self-hosted context layer
+
+USAGE
+  invariant serve [--data DIR | --memory] [--addr HOST:PORT] [--base-iri IRI] [--public-url URL] [--ui DIR]
+  invariant restore FILE [--data DIR]    (DIR has to be empty)
+  invariant account --email ADDRESS [--scopes admin] [--data DIR]
+  invariant token --name NAME --scopes read,query[,review,publish,admin] [--days N] [--data DIR]
+
+ENVIRONMENT
+  INVARIANT_DATA          data directory (default ./data)
+  INVARIANT_ADDR          listen address (default 127.0.0.1:8080)
+  INVARIANT_BASE_IRI      your HTTPS namespace, e.g. https://kg.example.com/
+  INVARIANT_PUBLIC_URL    where clients reach this server (default http://localhost:PORT)
+  INVARIANT_ADMIN_EMAIL   email address of the first administrator
+  INVARIANT_SIGN_UP       0 to let only invited people in (default: anyone may ask for an account)
+  INVARIANT_SECRET_KEY    encrypts stored credentials (create one: openssl rand -base64 32)
+  INVARIANT_ADMIN_TOKEN   register a known administrator token (16+ characters)
+  INVARIANT_DATABASE_URL  keep accounts and tokens in this PostgreSQL (default: users.db in the data directory)
+  INVARIANT_OIDC_ISSUER   single sign-on with OpenID Connect; also _CLIENT_ID, _CLIENT_SECRET, _NAME, _TRUST_EMAIL
+  INVARIANT_PG_ADDR       PostgreSQL endpoint for Power BI and others, e.g. 127.0.0.1:5433 (default: off)
+  INVARIANT_PG_TLS_CERT   its certificate and key as PEM files, needed for other computers
+  INVARIANT_PG_TLS_KEY
+  INVARIANT_PG_PLAIN      1 if something else encrypts the connection
+  INVARIANT_MEMORY_MB     memory all queries may use together (default: half of the machine)
+  INVARIANT_QUERY_SECONDS longest query (default: none)
+  INVARIANT_LOOK_SECONDS  longest read of one table by a search for relationships (default 30)
+  INVARIANT_CACHE_MB      memory for answers that can be used again (default: a sixteenth of the machine)
+  INVARIANT_UPLOAD_MB     largest uploaded file (default: none)
+  INVARIANT_STORAGE_MB    all uploaded files with their earlier versions (default: none)
+  INVARIANT_STORAGE       where uploaded files are kept: s3://, az:// or gs:// bucket/folder (default: data directory)

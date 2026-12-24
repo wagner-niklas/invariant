@@ -1,0 +1,61 @@
+visit_no,sensor,visited_on,finding
+9000,S-013,2026-01-28,ok
+9001,S-004,2026-01-02,cleaned
+9002,S-012,2026-01-20,cleaned
+9003,S-010,2026-01-19,ok
+9004,S-010,2026-01-23,replaced battery
+9005,S-005,2026-01-20,ok
+9006,S-004,2026-01-01,recalibrated
+9007,S-002,2026-01-26,ok
+9008,S-005,2026-01-05,recalibrated
+9009,S-012,2026-01-30,replaced battery
+9010,S-003,2026-01-04,replaced battery
+9011,S-002,2026-01-04,ok
+9012,S-002,2026-01-04,recalibrated
+9013,S-017,2026-01-02,recalibrated
+9014,S-008,2026-01-07,replaced battery
+9015,S-014,2026-01-27,replaced battery
+9016,S-015,2026-01-29,ok
+9017,S-011,2026-01-24,recalibrated
+9018,S-012,2026-01-18,replaced battery
+9019,S-001,2026-01-19,replaced battery
+9020,S-013,2026-01-25,cleaned
+9021,S-018,2026-01-12,replaced battery
+9022,S-018,2026-01-28,cleaned
+9023,S-013,2026-01-24,ok
+9024,S-016,2026-01-29,replaced battery
+9025,S-011,2026-01-02,ok
+9026,S-017,2026-01-08,ok
+9027,S-019,2026-01-13,ok
+9028,S-007,2026-01-03,cleaned
+9029,S-009,2026-01-05,ok
+9030,S-019,2026-01-15,recalibrated
+9031,S-009,2026-01-08,replaced battery
+9032,S-007,2026-01-06,ok
+9033,S-006,2026-01-02,cleaned
+9034,S-012,2026-01-05,replaced battery
+9035,S-012,2026-01-15,recalibrated
+9036,S-007,2026-01-07,replaced battery
+9037,S-017,2026-01-17,cleaned
+9038,S-010,2026-01-04,cleaned
+9039,S-009,2026-01-24,replaced battery
+9040,S-002,2026-01-28,ok
+9041,S-018,2026-01-28,ok
+9042,S-012,2026-01-24,ok
+9043,S-010,2026-01-22,recalibrated
+9044,S-013,2026-01-18,replaced battery
+9045,S-020,2026-01-05,ok
+9046,S-012,2026-01-07,recalibrated
+9047,S-012,2026-01-02,replaced battery
+9048,S-007,2026-01-13,cleaned
+9049,S-012,2026-01-08,recalibrated
+9050,S-012,2026-01-27,ok
+9051,S-020,2026-01-03,ok
+9052,S-012,2026-01-02,replaced battery
+9053,S-009,2026-01-09,ok
+9054,S-016,2026-01-25,ok
+9055,S-008,2026-01-03,cleaned
+9056,S-012,2026-01-22,replaced battery
+9057,S-020,2026-01-17,ok
+9058,S-005,2026-01-22,recalibrated
+9059,S-015,2026-01-19,ok

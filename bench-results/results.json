@@ -1,0 +1,324 @@
+{
+  "generated_at": "2026-12-23T08:58:29.453353+00:00",
+  "machine": {
+    "os": "macos aarch64",
+    "cpu": "Apple M4 Pro",
+    "cores": 12,
+    "memory_gib": 24.0,
+    "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+    "profile": "release"
+  },
+  "dataset": {
+    "triples": 1000120,
+    "spec": {
+      "schemes": 20,
+      "per_scheme": 2500,
+      "fields": 100,
+      "values_per_field": 800,
+      "columns": 30000
+    }
+  },
+  "lookups": {
+    "lookups": 20000,
+    "mix": {
+      "field_mapping": 17015,
+      "code_list_alias": 1982,
+      "unknown": 1003
+    },
+    "sparql": {
+      "n": 20000,
+      "mean_us": 6611.842920350019,
+      "p50_us": 1704.917,
+      "p95_us": 35051.583,
+      "p99_us": 35737.875,
+      "max_us": 52282.875
+    },
+    "resolver": {
+      "n": 20000,
+      "mean_us": 1.2646301999999165,
+      "p50_us": 1.333,
+      "p95_us": 1.709,
+      "p99_us": 2.0,
+      "max_us": 14.833
+    },
+    "speedup_p50": 1279.0075018754687,
+    "speedup_p95": 20509.99590403745,
+    "speedup_mean": 5228.281690845636,
+    "disagreements": 0,
+    "wrong_vs_expected": 0,
+    "index": {
+      "build_ms": 2180.555542,
+      "entities": 50000,
+      "aliases": 202500,
+      "field_values": 80000,
+      "approx_mib": 28.1378231048584
+    }
+  },
+  "cold_start": {
+    "resolver": {
+      "runs": 3,
+      "open_ms": 78.680625,
+      "ready_ms": 2160.321417,
+      "first_answer_ms": 2160.376667,
+      "peak_rss_mib": 235.375,
+      "all_correct": true
+    },
+    "sparql": {
+      "runs": 3,
+      "open_ms": 78.266417,
+      "ready_ms": 78.266417,
+      "first_answer_ms": 80.033333,
+      "peak_rss_mib": 59.984375,
+      "all_correct": true
+    }
+  },
+  "designs": {
+    "quads": 1000120,
+    "encoding_b": "object_id",
+    "load": {
+      "a_ms": 25507.347458,
+      "a_index_ms": 2083.014541,
+      "a_quads": 1000132,
+      "b_ms": 1928.0756669999998,
+      "b_quads": 1000120
+    },
+    "workloads": [
+      {
+        "name": "point_lookup",
+        "what": "Raw value + field -> entity and label (one bound literal)",
+        "a": {
+          "ok": true,
+          "error": null,
+          "latency": {
+            "n": 100,
+            "mean_us": 1359.15663,
+            "p50_us": 1362.333,
+            "p95_us": 1465.375,
+            "p99_us": 1484.417,
+            "max_us": 1501.334
+          },
+          "rows": 1,
+          "extra": null
+        },
+        "b": {
+          "ok": true,
+          "error": null,
+          "latency": {
+            "n": 100,
+            "mean_us": 35626.886240000014,
+            "p50_us": 35625.583,
+            "p95_us": 37090.875,
+            "p99_us": 37180.5,
+            "max_us": 37488.333
+          },
+          "rows": 1,
+          "extra": null
+        },
+        "results_agree": true
+      },
+      {
+        "name": "selective_filter",
+        "what": "Entities of one code list whose notation starts with C000 (FILTER on a bound pattern)",
+        "a": {
+          "ok": true,
+          "error": null,
+          "latency": {
+            "n": 10,
+            "mean_us": 4881.983300000001,
+            "p50_us": 4837.209000000001,
+            "p95_us": 5274.709,
+            "p99_us": 5274.709,
+            "max_us": 5274.709
+          },
+          "rows": 100,
+          "extra": null
+        },
+        "b": {
+          "ok": true,
+          "error": null,
+          "latency": {
+            "n": 10,
+            "mean_us": 2174.9918000000002,
+            "p50_us": 2170.125,
+            "p95_us": 2328.833,
+            "p99_us": 2328.833,
+            "max_us": 2328.833
+          },
+          "rows": 100,
+          "extra": null
+        },
+        "results_agree": true
+      },
+      {
+        "name": "aggregate",
+        "what": "Field values per code list (GROUP BY over the whole mapping layer)",
+        "a": {
+          "ok": true,
+          "error": null,
+          "latency": {
+            "n": 5,
+            "mean_us": 15619.2,
+            "p50_us": 15492.167,
+            "p95_us": 16200.708,
+            "p99_us": 16200.708,
+            "max_us": 16200.708
+          },
+          "rows": 20,
+          "extra": null
+        },
+        "b": {
+          "ok": true,
+          "error": null,
+          "latency": {
+            "n": 5,
+            "mean_us": 31900.858,
+            "p50_us": 35448.166000000005,
+            "p95_us": 36655.75,
+            "p99_us": 36655.75,
+            "max_us": 36655.75
+          },
+          "rows": 20,
+          "extra": null
+        },
+        "results_agree": true
+      },
+      {
+        "name": "mixed_join",
+        "what": "All spellings in one field -> entity label, joined with 1000000 live rows, grouped (graph + Arrow hand-off + DataFusion join)",
+        "a": {
+          "ok": true,
+          "error": null,
+          "latency": {
+            "n": 5,
+            "mean_us": 9573.6918,
+            "p50_us": 9484.958999999999,
+            "p95_us": 10077.292,
+            "p99_us": 10077.292,
+            "max_us": 10077.292
+          },
+          "rows": 10,
+          "extra": null
+        },
+        "b": {
+          "ok": true,
+          "error": null,
+          "latency": {
+            "n": 5,
+            "mean_us": 34756.1084,
+            "p50_us": 35036.917,
+            "p95_us": 37048.291,
+            "p99_us": 37048.291,
+            "max_us": 37048.291
+          },
+          "rows": 10,
+          "extra": null
+        },
+        "results_agree": true
+      },
+      {
+        "name": "key_pushdown",
+        "what": "One entity: graph finds every raw spelling, which is pushed to the live source as an IN list",
+        "a": {
+          "ok": true,
+          "error": null,
+          "latency": {
+            "n": 10,
+            "mean_us": 2091.2083,
+            "p50_us": 2088.583,
+            "p95_us": 2349.208,
+            "p99_us": 2349.208,
+            "max_us": 2349.208
+          },
+          "rows": 1,
+          "extra": null
+        },
+        "b": {
+          "ok": true,
+          "error": null,
+          "latency": {
+            "n": 10,
+            "mean_us": 2733.3126,
+            "p50_us": 2705.7090000000003,
+            "p95_us": 2887.75,
+            "p99_us": 2887.75,
+            "max_us": 2887.75
+          },
+          "rows": 1,
+          "extra": null
+        },
+        "results_agree": true
+      }
+    ],
+    "incremental": {
+      "batches": 20,
+      "quads_per_batch": 100,
+      "a_publish_add": {
+        "n": 20,
+        "mean_us": 52492.53319999999,
+        "p50_us": 52234.0,
+        "p95_us": 54057.125,
+        "p99_us": 64314.25,
+        "max_us": 64314.25
+      },
+      "a_resolver_rebuild": {
+        "n": 20,
+        "mean_us": 2042127.60625,
+        "p50_us": 2039151.0,
+        "p95_us": 2092927.0,
+        "p99_us": 2101478.292,
+        "max_us": 2101478.292
+      },
+      "a_publish_remove": {
+        "n": 20,
+        "mean_us": 46771.212450000006,
+        "p50_us": 46757.958,
+        "p95_us": 48012.083999999995,
+        "p99_us": 51913.916999999994,
+        "max_us": 51913.916999999994
+      },
+      "b_insert": {
+        "n": 20,
+        "mean_us": 9065.1436,
+        "p50_us": 9196.041000000001,
+        "p95_us": 10218.666,
+        "p99_us": 10368.458,
+        "max_us": 10368.458
+      },
+      "b_delete": {
+        "n": 20,
+        "mean_us": 4639.239449999999,
+        "p50_us": 4678.875,
+        "p95_us": 5124.125,
+        "p99_us": 5125.083,
+        "max_us": 5125.083
+      },
+      "visible_immediately_and_removed": true,
+      "note": "A publish = append to the revision log (fsync) + one RocksDB transaction; the lookup index is rebuilt after each publish. B = one Delta Lake commit per batch (Parquet files + JSON log entry)."
+    },
+    "recovery": {
+      "a_open_ms": 108.481042,
+      "a_index_ready_ms": 2319.9770000000003,
+      "a_first_answer_ms": 2322.672,
+      "a_correct": true,
+      "a_revisions": 41,
+      "a_index_entities": 50000,
+      "b_open_ms": 933.288,
+      "b_first_answer_ms": 1770.3585,
+      "b_correct": true,
+      "b_error": null,
+      "b_commits": 41
+    },
+    "disk_mib": {
+      "a": 488.7128200531006,
+      "b": 12.701895713806152
+    },
+    "cold_b": {
+      "runs": 3,
+      "open_ms": 923.14,
+      "ready_ms": 923.14,
+      "first_answer_ms": 1548.754459,
+      "peak_rss_mib": 934.3125,
+      "all_correct": true
+    }
+  }
+}

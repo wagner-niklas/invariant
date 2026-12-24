@@ -1,0 +1,68 @@
+{
+ "about": "German municipality keys in three systems. In one, a spreadsheet dropped the zero at the start. Two sources disagree about three populations. The populations are invented.",
+ "systems": [
+  "registry",
+  "company",
+  "market"
+ ],
+ "relationships": [
+  [
+   "market.regions.regional_key",
+   "registry.municipalities.ags"
+  ]
+ ],
+ "also_true": [
+  [
+   "company.locations.gemeindeschluessel",
+   "market.regions.regional_key"
+  ],
+  [
+   "company.locations.gemeindeschluessel",
+   "registry.municipalities.ags"
+  ]
+ ],
+ "types": [
+  {
+   "title": "Municipality",
+   "identifiers": [
+    "registry.municipalities.ags",
+    "company.locations.gemeindeschluessel",
+    "market.regions.regional_key"
+   ],
+   "label": "registry.municipalities.municipality",
+   "ignore": [
+    "leading_zeros"
+   ],
+   "entities": 30,
+   "properties": [
+    {
+     "title": "Population",
+     "datatype": "integer",
+     "columns": [
+      "registry.municipalities.population",
+      "market.regions.inhabitants"
+     ],
+     "values": 27,
+     "differing": 3
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "sql": "SELECT LABEL(gemeindeschluessel) AS town, PROPERTY(gemeindeschluessel, 'Population') AS people, count(*) AS n FROM company.files.locations WHERE gemeindeschluessel IN (5315000, 1002000) GROUP BY 1, 2 ORDER BY 1",
+   "rows": [
+    [
+     "Kiel",
+     1211962,
+     3
+    ],
+    [
+     "Köln",
+     null,
+     2
+    ]
+   ]
+  }
+ ]
+}

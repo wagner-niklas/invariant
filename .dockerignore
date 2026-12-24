@@ -1,0 +1,15 @@
+**/target/
+data/
+data-dev/
+bench-results/
+demo/
+tests/data/
+.git/
+.claude/
+**/*.log
+**/.DS_Store
+
+node_modules/
+apps/web/dist/
+
+**/.env

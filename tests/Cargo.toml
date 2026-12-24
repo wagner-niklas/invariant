@@ -1,0 +1,46 @@
+[package]
+name = "invariant-tests"
+description = "What the parts do together, against files, databases and made-up companies"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+# One test program, `all.rs`, instead of one per file: each is linked with all of DataFusion and
+# takes about 270 MB.
+autotests = false
+
+[[test]]
+name = "all"
+path = "all.rs"
+
+[dependencies]
+
+[dev-dependencies]
+invariant-core = { path = "../crates/core" }
+invariant-state = { path = "../crates/state" }
+invariant-semantic = { path = "../crates/semantic" }
+invariant-query = { path = "../crates/query" }
+invariant-engine = { path = "../crates/engine" }
+serde_json.workspace = true
+anyhow.workspace = true
+uuid.workspace = true
+chrono.workspace = true
+zip = { version = "9", default-features = false, features = ["deflate"] }
+datafusion.workspace = true
+tokio.workspace = true
+tokio-postgres.workspace = true
+tiberius = { version = "0.13", default-features = false, features = ["tds80", "rustls-webpki-roots", "chrono"] }
+tokio-util = { version = "0.7", features = ["compat"] }
+mysql_async = { version = "0.37", default-features = false, features = ["minimal-rust", "rustls-tls", "webpki-roots", "aws-lc-rs", "tls12"] }
+rusqlite = { version = "0.44", features = ["bundled"] }
+flate2 = "1"
+tempfile.workspace = true
+reqwest.workspace = true
+futures.workspace = true
+serde_yaml.workspace = true
+axum.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,73 @@
+{
+ "about": "Every delivery names a billing place and a shipping place. Three places are called Neustadt and two Altdorf: only the code tells them apart.",
+ "systems": [
+  "master",
+  "logistics"
+ ],
+ "relationships": [
+  [
+   "logistics.deliveries.billing_place",
+   "master.places.place_code"
+  ],
+  [
+   "logistics.deliveries.shipping_place",
+   "master.places.place_code"
+  ]
+ ],
+ "types": [
+  {
+   "title": "Place",
+   "identifiers": [
+    "master.places.place_code",
+    "logistics.deliveries.billing_place",
+    "logistics.deliveries.shipping_place"
+   ],
+   "label": "master.places.place",
+   "entities": 20,
+   "properties": [
+    {
+     "title": "Billing zone",
+     "datatype": "string",
+     "columns": [
+      "logistics.deliveries.billing_zone"
+     ],
+     "values": 20,
+     "sample": [
+      "PL006",
+      "B06"
+     ]
+    },
+    {
+     "title": "Shipping zone",
+     "datatype": "string",
+     "columns": [
+      "logistics.deliveries.shipping_zone"
+     ],
+     "values": 20,
+     "sample": [
+      "PL003",
+      "S03"
+     ]
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "sql": "SELECT count(DISTINCT ENTITY(place_code)) AS n FROM master.files.places WHERE place = 'Neustadt'",
+   "rows": [
+    [
+     3
+    ]
+   ]
+  },
+  {
+   "sql": "SELECT count(*) AS n FROM logistics.files.deliveries WHERE ENTITY(billing_place) = ENTITY(shipping_place)",
+   "rows": [
+    [
+     19
+    ]
+   ]
+  }
+ ]
+}

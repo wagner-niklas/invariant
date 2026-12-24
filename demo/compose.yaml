@@ -1,0 +1,54 @@
+# The demo: Invariant and the databases of a solar company, reachable from this computer only.
+# start.sh prepares the files that it needs.
+#
+# All three share the network of `sales`. So the databases are on localhost, at the same ports, for
+# this Invariant and for one that runs outside of Docker.
+name: invariant-demo
+
+services:
+  sales:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_PASSWORD: demo-admin
+      PGPORT: 5434
+    ports:
+      - "127.0.0.1:5434:5434"
+      - "127.0.0.1:3308:3308"
+      - "127.0.0.1:${INVARIANT_DEMO_PORT:-8090}:8080"
+    volumes:
+      - ./.data:/data:ro
+      - ./databases/sales.sql:/docker-entrypoint-initdb.d/sales.sql:ro
+    healthcheck:
+      # Over TCP: while the data is loaded, the server only answers on its socket.
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U demo -d sales"]
+      interval: 1s
+      timeout: 3s
+      retries: 120
+
+  engineering:
+    image: mysql:8.4
+    network_mode: service:sales
+    # Empty lets it load from the folder below. Naming the folder would make it want to own it.
+    command: ["--port=3308", "--secure-file-priv=", "--innodb-flush-log-at-trx-commit=0"]
+    environment:
+      MYSQL_ROOT_PASSWORD: demo-admin
+    volumes:
+      - ./.data:/data:ro
+      - ./databases/engineering.sql:/docker-entrypoint-initdb.d/engineering.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mysql -h 127.0.0.1 -P 3308 -udemo -pdemo -e 'SELECT 1' engineering"]
+      interval: 1s
+      timeout: 3s
+      retries: 120
+
+  invariant:
+    build: ..
+    image: invariant
+    network_mode: service:sales
+    environment:
+      INVARIANT_PUBLIC_URL: http://localhost:${INVARIANT_DEMO_PORT:-8090}
+    volumes:
+      - invariant:/data
+
+volumes:
+  invariant: {}

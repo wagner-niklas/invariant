@@ -1,0 +1,5 @@
+# Caddy gets and renews the certificate by itself.
+{$INVARIANT_DOMAIN} {
+	header Strict-Transport-Security "max-age=31536000"
+	reverse_proxy invariant:8080
+}

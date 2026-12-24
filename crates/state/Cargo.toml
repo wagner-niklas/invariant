@@ -1,0 +1,21 @@
+[package]
+name = "invariant-state"
+description = "What the app keeps beside the graph: one SQLite database with a version and upgrades"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+parking_lot.workspace = true
+tracing.workspace = true
+rusqlite = { version = "0.44", features = ["bundled"] }
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[lints]
+workspace = true

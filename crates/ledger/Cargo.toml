@@ -1,0 +1,21 @@
+[package]
+name = "invariant-ledger"
+description = "The append-only record of approved versions and decisions"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+invariant-core = { path = "../core" }
+oxigraph.workspace = true
+serde.workspace = true
+anyhow.workspace = true
+uuid.workspace = true
+chrono.workspace = true
+sha2.workspace = true
+hex.workspace = true
+parking_lot.workspace = true
+
+[lints]
+workspace = true

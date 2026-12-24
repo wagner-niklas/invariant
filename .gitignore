@@ -1,0 +1,17 @@
+target/
+/data/
+/data-dev/
+*.log
+.DS_Store
+/bench-results/tmp/
+.claude/launch.json
+
+node_modules/
+apps/web/dist/
+
+# Settings with secrets
+.env
+
+# Written by demo/start.sh and the tests with real data
+.data/
+/demo/registers.csv

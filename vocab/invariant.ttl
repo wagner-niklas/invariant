@@ -1,0 +1,382 @@
+@prefix inv: <https://w3id.org/invariant/ns#> .
+@prefix csvw: <http://www.w3.org/ns/csvw#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://w3id.org/invariant/ns>
+    a owl:Ontology ;
+    owl:versionInfo "1.0" ;
+    rdfs:label "Invariant vocabulary"@en ;
+    rdfs:comment "Terms used in Invariant RDF for the catalog, mappings, evidence and publication history."@en .
+
+inv:Measure a rdfs:Class ;
+    rdfs:subClassOf csvw:Column ;
+    rdfs:isDefinedBy <https://w3id.org/invariant/ns> ;
+    rdfs:label "Measure"@en ;
+    rdfs:comment "A field of a metric view at the source that is a calculation: it has a value for a group of rows, not for one row."@en .
+
+inv:FieldValue a rdfs:Class ;
+    rdfs:isDefinedBy <https://w3id.org/invariant/ns> ;
+    rdfs:label "Field value"@en ;
+    rdfs:comment "A distinct raw value observed in a particular field."@en .
+
+inv:MappingAssertion a rdfs:Class ;
+    rdfs:isDefinedBy <https://w3id.org/invariant/ns> ;
+    rdfs:label "Mapping assertion"@en ;
+    rdfs:comment "A record of an assertion mapping an observed source value to an entity."@en .
+
+inv:LinkAssertion a rdfs:Class ;
+    rdfs:isDefinedBy <https://w3id.org/invariant/ns> ;
+    rdfs:label "Link assertion"@en ;
+    rdfs:comment "A record of a reviewed link between an entity and an external resource."@en .
+
+inv:Revision a rdfs:Class ;
+    rdfs:isDefinedBy <https://w3id.org/invariant/ns> ;
+    rdfs:label "Revision"@en ;
+    rdfs:comment "A recorded change to the published RDF dataset."@en .
+
+inv:SqlTable a <http://www.w3.org/ns/sparql-service-description#Feature> ;
+    rdfs:isDefinedBy <https://w3id.org/invariant/ns> ;
+    rdfs:label "SQL_TABLE"@en ;
+    rdfs:comment "An extension of the SPARQL query language: the pattern SQL_TABLE(\"SELECT ...\") binds the rows of a read-only SQL query."@en .
+
+inv:Domain a rdfs:Class ;
+    rdfs:isDefinedBy <https://w3id.org/invariant/ns> ;
+    rdfs:label "Domain"@en ;
+    rdfs:comment "An organisational grouping used to curate data assets and semantic resources."@en .
+
+inv:ViewColumn a rdfs:Class ;
+    rdfs:isDefinedBy <https://w3id.org/invariant/ns> ;
+    rdfs:label "View column"@en ;
+    rdfs:comment "An output field of a governed SQL view."@en .
+
+inv:Metric a rdfs:Class ;
+    rdfs:isDefinedBy <https://w3id.org/invariant/ns> ;
+    rdfs:label "Metric"@en ;
+    rdfs:comment "The reviewed calculation of a concept: one aggregate SQL query over one table or view, recalculated from the rows of every group it is used for."@en .
+
+inv:Rule a rdfs:Class ;
+    rdfs:isDefinedBy <https://w3id.org/invariant/ns> ;
+    rdfs:label "Rule"@en ;
+    rdfs:comment "A documented requirement with optional executable validation."@en .
+
+inv:Document a rdfs:Class ;
+    rdfs:isDefinedBy <https://w3id.org/invariant/ns> ;
+    rdfs:label "Document"@en ;
+    rdfs:comment "An uploaded document described in the data catalog."@en .
+
+inv:layer a rdf:Property ;
+    rdfs:isDefinedBy <https://w3id.org/invariant/ns> ;
+    rdfs:label "Layer"@en ;
+    rdfs:comment "The role of a named graph, expressed as an Invariant layer name."@en .
+
+inv:domain a rdf:Property ;
+    rdfs:isDefinedBy <https://w3id.org/invariant/ns> ;
+    rdfs:label "Domain"@en ;
+    rdfs:comment "The domain name recorded on a named graph."@en .
+
+inv:inDomain a rdf:Property ;
+    rdfs:isDefinedBy <https://w3id.org/invariant/ns> ;
+    rdfs:label "In domain"@en ;
+    rdfs:comment "Associates a resource with the organisational domain responsible for it."@en .
+
+inv:dataType a rdf:Property ;
+    rdfs:isDefinedBy <https://w3id.org/invariant/ns> ;
+    rdfs:label "Data type"@en ;
+    rdfs:comment "The type reported for a field by its source or view engine."@en .
+
+inv:ordinal a rdf:Property ;
+    rdfs:isDefinedBy <https://w3id.org/invariant/ns> ;
+    rdfs:label "Ordinal"@en ;
+    rdfs:comment "The position of a field in a relation."@en .
+
+inv:primaryKey a rdf:Property ;
+    rdfs:isDefinedBy <https://w3id.org/invariant/ns> ;
+    rdfs:label "Primary key"@en ;
+    rdfs:comment "Records whether a field participates in the primary key."@en .
+
+inv:constraint a rdf:Property ;
+    rdfs:isDefinedBy <https://w3id.org/invariant/ns> ;
+    rdfs:label "Constraint"@en ;
+    rdfs:comment "A native constraint description reported for a relation."@en .
+
+inv:rowEstimate a rdf:Property ;
+    rdfs:isDefinedBy <https://w3id.org/invariant/ns> ;
+    rdfs:label "Row estimate"@en ;
+    rdfs:comment "The estimated number of rows in a source relation."@en .
+
+inv:distinctEstimate a rdf:Property ;
+    rdfs:isDefinedBy <https://w3id.org/invariant/ns> ;
+    rdfs:label "Distinct estimate"@en ;
+    rdfs:comment "The estimated number of distinct values in a source field."@en .
+
+inv:sensitivity a rdf:Property ;
+    rdfs:isDefinedBy <https://w3id.org/invariant/ns> ;
+    rdfs:label "Sensitivity"@en ;
+    rdfs:comment "The sensitivity category assigned to a source field."@en .
+
+inv:extraction a rdf:Property ;
+    rdfs:isDefinedBy <https://w3id.org/invariant/ns> ;
+    rdfs:label "Extraction"@en ;
+    rdfs:comment "The extraction policy or decision recorded for a field."@en .
+
+inv:fingerprint a rdf:Property ;
+    rdfs:isDefinedBy <https://w3id.org/invariant/ns> ;
+    rdfs:label "Fingerprint"@en ;
+    rdfs:comment "A fingerprint of a document or an observed source value set."@en .
+
+inv:field a rdf:Property ;
+    rdfs:isDefinedBy <https://w3id.org/invariant/ns> ;
+    rdfs:label "Field"@en ;
+    rdfs:comment "Identifies the field in which a raw value was observed."@en .
+
+inv:value a rdf:Property ;
+    rdfs:isDefinedBy <https://w3id.org/invariant/ns> ;
+    rdfs:label "Value"@en ;
+    rdfs:comment "The raw value recorded for an observation."@en .
+
+inv:occurrences a rdf:Property ;
+    rdfs:isDefinedBy <https://w3id.org/invariant/ns> ;
+    rdfs:label "Occurrences"@en ;
+    rdfs:comment "The number of times an observed raw value occurred in the source sample."@en .
+
+inv:denotes a rdf:Property ;
+    rdfs:isDefinedBy <https://w3id.org/invariant/ns> ;
+    rdfs:label "Denotes"@en ;
+    rdfs:comment "Connects a source value observation to the entity it represents."@en .
+
+inv:matchedIn a rdf:Property ;
+    rdfs:isDefinedBy <https://w3id.org/invariant/ns> ;
+    rdfs:label "Matched in"@en ;
+    rdfs:comment "The classification scheme used to compute what an observed value denotes. An observed value that denotes something without this statement was mapped individually."@en .
+
+inv:excludedFrom a rdf:Property ;
+    rdfs:isDefinedBy <https://w3id.org/invariant/ns> ;
+    rdfs:label "Excluded from"@en ;
+    rdfs:comment "States that an observed value of a field is not read with the field's classification scheme. The value then denotes no entry of it, whatever the entries are called."@en .
+
+inv:confidence a rdf:Property ;
+    rdfs:isDefinedBy <https://w3id.org/invariant/ns> ;
+    rdfs:label "Confidence"@en ;
+    rdfs:comment "The confidence score recorded for an assertion."@en .
+
+inv:method a rdf:Property ;
+    rdfs:isDefinedBy <https://w3id.org/invariant/ns> ;
+    rdfs:label "Method"@en ;
+    rdfs:comment "The method used to propose or establish an assertion."@en .
+
+inv:status a rdf:Property ;
+    rdfs:isDefinedBy <https://w3id.org/invariant/ns> ;
+    rdfs:label "Status"@en ;
+    rdfs:comment "The lifecycle status recorded for a resource or assertion."@en .
+
+inv:usesCodeList a rdf:Property ;
+    rdfs:isDefinedBy <https://w3id.org/invariant/ns> ;
+    rdfs:label "Uses code list"@en ;
+    rdfs:comment "Identifies the classification scheme (value dictionary) used to interpret a field. An observed value of the field denotes the one entry of the scheme that has it as a notation or label, unless a mapping assertion about that value says otherwise."@en .
+
+inv:identifiedBy a rdf:Property ;
+    rdfs:isDefinedBy <https://w3id.org/invariant/ns> ;
+    rdfs:label "Identified by"@en ;
+    rdfs:comment "Names the column whose value differs in every row of a table, so that it identifies what the row is about."@en .
+
+inv:aboutColumn a rdf:Property ;
+    rdfs:isDefinedBy <https://w3id.org/invariant/ns> ;
+    rdfs:label "About column"@en ;
+    rdfs:comment "Names the identifier column of the same table whose thing a column describes, where the table has several: billing_city belongs to billing_ags."@en .
+
+inv:comparedWithout a rdf:Property ;
+    rdfs:isDefinedBy <https://w3id.org/invariant/ns> ;
+    rdfs:label "Compared without"@en ;
+    rdfs:comment "Says what does not matter when two values of an identifier are compared: \"leading zeros\", \"case\" or \"separators\". Without it, identifiers are compared exactly as they are written. The values themselves are never changed."@en .
+
+inv:preferredColumn a rdf:Property ;
+    rdfs:isDefinedBy <https://w3id.org/invariant/ns> ;
+    rdfs:label "Preferred column"@en ;
+    rdfs:comment "Names the column whose value counts for a property where several columns say something different. What the others say is kept as statements with their source."@en .
+
+inv:formalizedBy a rdf:Property ;
+    rdfs:isDefinedBy <https://w3id.org/invariant/ns> ;
+    rdfs:label "Formalized by"@en ;
+    rdfs:comment "Links a concept or resource to a formal semantic definition."@en .
+
+inv:revisionNumber a rdf:Property ;
+    rdfs:isDefinedBy <https://w3id.org/invariant/ns> ;
+    rdfs:label "Revision number"@en ;
+    rdfs:comment "The sequence number assigned to a published revision."@en .
+
+inv:head a rdf:Property ;
+    rdfs:isDefinedBy <https://w3id.org/invariant/ns> ;
+    rdfs:label "Head"@en ;
+    rdfs:comment "The sequence number of the current revision in internal store state."@en .
+
+inv:retrievedIn a rdf:Property ;
+    rdfs:isDefinedBy <https://w3id.org/invariant/ns> ;
+    rdfs:label "Retrieved in"@en ;
+    rdfs:comment "Connects a resource with the activity in which facts about it were obtained."@en .
+
+inv:retrievedProperty a rdf:Property ;
+    rdfs:isDefinedBy <https://w3id.org/invariant/ns> ;
+    rdfs:label "Retrieved property"@en ;
+    rdfs:comment "Names a property whose values were obtained in an activity."@en .
+
+inv:evidence a rdf:Property ;
+    rdfs:isDefinedBy <https://w3id.org/invariant/ns> ;
+    rdfs:label "Evidence"@en ;
+    rdfs:comment "Records supporting information, such as a link to an annotation or a textual explanation."@en .
+
+inv:calculates a rdf:Property ;
+    rdfs:isDefinedBy <https://w3id.org/invariant/ns> ;
+    rdfs:label "Calculates"@en ;
+    rdfs:comment "Associates a metric with the concept whose amount it calculates. A concept has at most one metric."@en .
+
+inv:readsColumn a rdf:Property ;
+    rdfs:isDefinedBy <https://w3id.org/invariant/ns> ;
+    rdfs:label "Reads column"@en ;
+    rdfs:comment "Identifies a field that a metric's calculation reads."@en .
+
+inv:unit a rdf:Property ;
+    rdfs:isDefinedBy <https://w3id.org/invariant/ns> ;
+    rdfs:label "Unit"@en ;
+    rdfs:comment "The unit of a metric's result, as people write it."@en .
+
+inv:markdown a rdf:Property ;
+    rdfs:isDefinedBy <https://w3id.org/invariant/ns> ;
+    rdfs:label "Markdown"@en ;
+    rdfs:comment "The Markdown body associated with a resource."@en .
+
+inv:valuesFrom a rdf:Property ;
+    rdfs:isDefinedBy <https://w3id.org/invariant/ns> ;
+    rdfs:label "Values from"@en ;
+    rdfs:comment "Identifies the classification scheme associated with a concept or its accepted values."@en .
+
+inv:appliesTo a rdf:Property ;
+    rdfs:isDefinedBy <https://w3id.org/invariant/ns> ;
+    rdfs:label "Applies to"@en ;
+    rdfs:comment "Identifies a resource to which a documented rule applies."@en .
+
+inv:check a rdf:Property ;
+    rdfs:isDefinedBy <https://w3id.org/invariant/ns> ;
+    rdfs:label "Check"@en ;
+    rdfs:comment "Identifies the validation shape associated with a documented rule."@en .
+
+inv:checkLanguage a rdf:Property ;
+    rdfs:isDefinedBy <https://w3id.org/invariant/ns> ;
+    rdfs:label "Check language"@en ;
+    rdfs:comment "Records the language used to express a rule check."@en .
+
+inv:owner a rdf:Property ;
+    rdfs:isDefinedBy <https://w3id.org/invariant/ns> ;
+    rdfs:label "Owner"@en ;
+    rdfs:comment "The steward or owner label recorded for a resource."@en .
+
+inv:Abbreviation a rdfs:Class ;
+    rdfs:isDefinedBy <https://w3id.org/invariant/ns> ;
+    rdfs:label "Abbreviation"@en ;
+    rdfs:comment "A short form that an organisation uses in the names of its tables and columns, with what it stands for."@en .
+
+inv:entityClass a rdf:Property ;
+    rdfs:isDefinedBy <https://w3id.org/invariant/ns> ;
+    rdfs:label "Entity class"@en ;
+    rdfs:comment "The class of all entries of a list. A list with one is a type of entity, such as customers or machines, and more than a dictionary of values."@en .
+
+inv:Relationship a rdfs:Class ;
+    rdfs:isDefinedBy <https://w3id.org/invariant/ns> ;
+    rdfs:label "Relationship"@en ;
+    rdfs:comment "One entity in relation to another, where the relation has properties of its own, such as the time it is valid. The subject, predicate and object say which."@en .
+
+inv:Version a rdfs:Class ;
+    rdfs:isDefinedBy <https://w3id.org/invariant/ns> ;
+    rdfs:label "Version"@en ;
+    rdfs:comment "One approved state of a definition, in a graph of its own that is never edited."@en .
+
+inv:Removal a rdfs:Class ;
+    rdfs:isDefinedBy <https://w3id.org/invariant/ns> ;
+    rdfs:label "Removal"@en ;
+    rdfs:comment "The version that records that a definition was taken back."@en .
+
+inv:Approval a rdfs:Class ;
+    rdfs:isDefinedBy <https://w3id.org/invariant/ns> ;
+    rdfs:label "Approval"@en ;
+    rdfs:comment "The decision that let a change be published."@en .
+
+inv:Rejection a rdfs:Class ;
+    rdfs:isDefinedBy <https://w3id.org/invariant/ns> ;
+    rdfs:label "Rejection"@en ;
+    rdfs:comment "The decision not to publish a change."@en .
+
+inv:MatchDecision a rdfs:Class ;
+    rdfs:isDefinedBy <https://w3id.org/invariant/ns> ;
+    rdfs:label "Match decision"@en ;
+    rdfs:comment "What a person said about two records: the same thing or different things."@en .
+
+inv:digest a rdf:Property ;
+    rdfs:isDefinedBy <https://w3id.org/invariant/ns> ;
+    rdfs:label "Digest"@en ;
+    rdfs:comment "The SHA-256 of the statements that a version holds or a decision was taken on."@en .
+
+inv:proposal a rdf:Property ;
+    rdfs:isDefinedBy <https://w3id.org/invariant/ns> ;
+    rdfs:label "Proposal"@en ;
+    rdfs:comment "The proposed change that a decision is about."@en .
+
+inv:approval a rdf:Property ;
+    rdfs:isDefinedBy <https://w3id.org/invariant/ns> ;
+    rdfs:label "Approval"@en ;
+    rdfs:comment "A decision that let a version be published."@en .
+
+inv:sequence a rdf:Property ;
+    rdfs:isDefinedBy <https://w3id.org/invariant/ns> ;
+    rdfs:label "Sequence"@en ;
+    rdfs:comment "The order in which decisions were taken."@en .
+
+inv:proposedBy a rdf:Property ;
+    rdfs:isDefinedBy <https://w3id.org/invariant/ns> ;
+    rdfs:label "Proposed by"@en ;
+    rdfs:comment "Who proposed the change that was decided on."@en .
+
+inv:about a rdf:Property ;
+    rdfs:isDefinedBy <https://w3id.org/invariant/ns> ;
+    rdfs:label "About"@en ;
+    rdfs:comment "What the decided change is about."@en .
+
+inv:object a rdf:Property ;
+    rdfs:isDefinedBy <https://w3id.org/invariant/ns> ;
+    rdfs:label "Object"@en ;
+    rdfs:comment "The other resource or value that the decided change names."@en .
+
+inv:added a rdf:Property ;
+    rdfs:isDefinedBy <https://w3id.org/invariant/ns> ;
+    rdfs:label "Added"@en ;
+    rdfs:comment "The graph of the statements that a change adds."@en .
+
+inv:removed a rdf:Property ;
+    rdfs:isDefinedBy <https://w3id.org/invariant/ns> ;
+    rdfs:label "Removed"@en ;
+    rdfs:comment "The graph of the statements that a change removes."@en .
+
+inv:firstTable a rdf:Property ;
+    rdfs:isDefinedBy <https://w3id.org/invariant/ns> ;
+    rdfs:label "First table"@en ;
+    rdfs:comment "The table of the first of two matched records."@en .
+
+inv:firstKey a rdf:Property ;
+    rdfs:isDefinedBy <https://w3id.org/invariant/ns> ;
+    rdfs:label "First key"@en ;
+    rdfs:comment "The key of the first of two matched records."@en .
+
+inv:secondTable a rdf:Property ;
+    rdfs:isDefinedBy <https://w3id.org/invariant/ns> ;
+    rdfs:label "Second table"@en ;
+    rdfs:comment "The table of the second of two matched records."@en .
+
+inv:secondKey a rdf:Property ;
+    rdfs:isDefinedBy <https://w3id.org/invariant/ns> ;
+    rdfs:label "Second key"@en ;
+    rdfs:comment "The key of the second of two matched records."@en .
+
+inv:same a rdf:Property ;
+    rdfs:isDefinedBy <https://w3id.org/invariant/ns> ;
+    rdfs:label "Same"@en ;
+    rdfs:comment "Whether the two records were said to be the same thing."@en .
